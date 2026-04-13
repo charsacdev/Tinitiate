@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Trading Bots — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════ TOP NAVBAR ══════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="dashboard.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+  </div>
+  <div class="navbar-crumb"><span>AI Trading Bots</span></div>
+  <div class="navbar-right">
+    <div class="crypto-ticker" style="margin-right:4px;">
+      <div class="ticker-item">
+        <span class="ticker-symbol">BTC</span>
+        <span class="ticker-price" id="btcPrice">$—</span>
+        <span class="ticker-change" id="btcChange">—</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">ETH</span>
+        <span class="ticker-price" id="ethPrice">$—</span>
+        <span class="ticker-change" id="ethChange">—</span>
+      </div>
+    </div>
+    <div class="nav-balance">
+      <div class="nav-balance-icon"><i class="fa-solid fa-wallet"></i></div>
+      <span class="nav-balance-label">Balance</span>
+      <span class="nav-balance-val">$45,230.50</span>
+    </div>
+    <div class="nav-icon-btn">
+      <i class="fa-regular fa-bell"></i>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="dropdown" id="userDropdown">
+      <div class="nav-user" data-dropdown="userDropdown">
+        <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="nav-user-avatar"/>
+        <span class="nav-user-name">John Doe</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user"></i> My Profile</a>
+        <div class="dropdown-divider"></div>
+        <a href="../login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-role">johndoe@example.com</div>
+      <div class="sidebar-user-badges">
+        <span class="sidebar-badge sb-kyc"><i class="fa-solid fa-shield-check"></i> KYC</span>
+        <span class="sidebar-badge sb-vip"><i class="fa-solid fa-crown"></i> VIP</span>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="trading.html" class="sidebar-link active"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Hardware Inventory</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposit.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Fund Account</span></a>
+    <a href="withdrawal.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-circle-user"></i><span class="sidebar-link-text">Profile Settings</span></a>
+    <a href="../login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">AI Trading Bots</h1>
+        <p class="page-subtitle">Deploy intelligent algorithms across forex, crypto, stocks, and commodities — 24/7 automated trading.</p>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="bot-hero">
+      <div class="bot-hero-left">
+        <div class="bot-hero-badge"><i class="fa-solid fa-microchip"></i> Powered by Machine Learning</div>
+        <h2 class="bot-hero-title">Trade Smarter With AI</h2>
+        <p class="bot-hero-desc">Our proprietary trading algorithms analyze thousands of market signals in real-time, executing high-precision trades across global markets with institutional-grade risk management.</p>
+        <div class="bot-hero-stats">
+          <div class="bot-hero-stat">
+            <span class="bot-hero-stat-val">94.7%</span>
+            <span class="bot-hero-stat-label">Avg Win Rate</span>
+          </div>
+          <div class="bot-hero-stat">
+            <span class="bot-hero-stat-val">24/7</span>
+            <span class="bot-hero-stat-label">Active Trading</span>
+          </div>
+          <div class="bot-hero-stat">
+            <span class="bot-hero-stat-val">10+</span>
+            <span class="bot-hero-stat-label">Live Bots</span>
+          </div>
+          <div class="bot-hero-stat">
+            <span class="bot-hero-stat-val">$2.4M+</span>
+            <span class="bot-hero-stat-label">Profits Generated</span>
+          </div>
+        </div>
+      </div>
+      <div class="bot-hero-right">
+        <i class="fa-solid fa-robot bot-hero-icon"></i>
+      </div>
+    </div>
+
+    <!-- Active Bot Summary -->
+    <div class="quick-cards" style="margin-bottom:28px;">
+      <div class="quick-card">
+        <div class="quick-card-icon icon-green"><i class="fa-solid fa-robot"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Active Bots</div>
+          <div class="quick-card-val">2</div>
+        </div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-card-icon" style="background:rgba(99,102,241,0.12); color:#818cf8;"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Total Bot Profit</div>
+          <div class="quick-card-val">$3,820.00</div>
+        </div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-card-icon icon-amber"><i class="fa-solid fa-bolt"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Trades Executed</div>
+          <div class="quick-card-val">1,247</div>
+        </div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-card-icon icon-green"><i class="fa-solid fa-percent"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Overall Win Rate</div>
+          <div class="quick-card-val">91.3%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="bot-filters">
+      <button class="bot-filter-btn active" data-filter="all">
+        <i class="fa-solid fa-border-all"></i> All Bots
+      </button>
+      <button class="bot-filter-btn" data-filter="forex">
+        <i class="fa-solid fa-money-bill-wave"></i> Forex
+      </button>
+      <button class="bot-filter-btn" data-filter="crypto">
+        <i class="fa-brands fa-bitcoin"></i> Crypto
+      </button>
+      <button class="bot-filter-btn" data-filter="stocks">
+        <i class="fa-solid fa-chart-line"></i> Stocks
+      </button>
+      <button class="bot-filter-btn" data-filter="commodities">
+        <i class="fa-solid fa-coins"></i> Commodities
+      </button>
+    </div>
+
+    <!-- Bots Grid -->
+    <div class="bots-grid">
+
+      <!-- ForexMaster Pro -->
+      <div class="bot-card" data-category="forex">
+        <div class="bot-card-header">
+          <div class="bot-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">ForexMaster Pro</div>
+            <div class="bot-card-market"><i class="fa-solid fa-globe"></i> Forex Markets</div>
+          </div>
+          <span class="bot-status-badge active"><i class="fa-solid fa-circle"></i> Live</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Advanced EUR/USD, GBP/USD, USD/JPY trading with multi-timeframe analysis and smart money concepts. Low drawdown, high consistency.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+127%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">96.2%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">4.2%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">341</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge low">Low</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$500</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="ForexMaster Pro"
+                  data-bot-plan="Forex Markets — EUR/USD, GBP/USD, USD/JPY"
+                  data-bot-min="$500">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- CryptoGain Elite -->
+      <div class="bot-card" data-category="crypto">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#f7931a,#e85d04);"><i class="fa-brands fa-bitcoin"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">CryptoGain Elite</div>
+            <div class="bot-card-market"><i class="fa-solid fa-chart-line"></i> Crypto Markets</div>
+          </div>
+          <span class="bot-status-badge active"><i class="fa-solid fa-circle"></i> Live</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">High-frequency BTC, ETH, and SOL scalping using on-chain data analysis and sentiment signals. Targets short-term volatility bursts.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+214%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">93.8%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">8.1%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">712</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge medium">Medium</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$1,000</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="CryptoGain Elite"
+                  data-bot-plan="Crypto Markets — BTC, ETH, SOL"
+                  data-bot-min="$1,000">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- StockTrader AI -->
+      <div class="bot-card" data-category="stocks">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);"><i class="fa-solid fa-chart-bar"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">StockTrader AI</div>
+            <div class="bot-card-market"><i class="fa-solid fa-building-columns"></i> US Stock Markets</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Trades S&P 500 and NASDAQ equities using earnings-based momentum, news sentiment analysis, and technical breakouts. Swing trading strategy.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+89%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">91.4%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">5.6%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">188</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge low">Low</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$750</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="StockTrader AI"
+                  data-bot-plan="US Stock Markets — S&P 500 & NASDAQ"
+                  data-bot-min="$750">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- GoldRush Bot -->
+      <div class="bot-card" data-category="commodities">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#f0b90b,#d97706);"><i class="fa-solid fa-coins"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">GoldRush Bot</div>
+            <div class="bot-card-market"><i class="fa-solid fa-gem"></i> Commodities</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Specializes in XAU/USD (Gold), XAG/USD (Silver), and crude oil. Uses macro-economic signals and geopolitical sentiment to time market entries.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+103%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">94.1%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">3.8%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">276</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge low">Low</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$500</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="GoldRush Bot"
+                  data-bot-plan="Commodities — XAU/USD, XAG/USD, Oil"
+                  data-bot-min="$500">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- AlgoTrader Supreme -->
+      <div class="bot-card" data-category="forex">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fa-solid fa-microchip"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">AlgoTrader Supreme</div>
+            <div class="bot-card-market"><i class="fa-solid fa-globe"></i> Multi-Pair Forex</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Trades 12+ forex pairs simultaneously using AI-driven correlation analysis. Diversified exposure with tight stop-loss management and trailing take-profit.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+156%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">95.3%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">5.1%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">524</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge medium">Medium</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$2,000</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="AlgoTrader Supreme"
+                  data-bot-plan="Multi-Pair Forex — 12+ Currency Pairs"
+                  data-bot-min="$2,000">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- DeFi Yield Hunter -->
+      <div class="bot-card" data-category="crypto">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);"><i class="fa-solid fa-seedling"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">DeFi Yield Hunter</div>
+            <div class="bot-card-market"><i class="fa-solid fa-link"></i> DeFi Protocols</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Automatically identifies and captures yield farming opportunities across DeFi protocols. Optimizes liquidity positions and harvests rewards in real-time.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+178%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">89.6%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">11.4%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">893</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge high">High</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$1,500</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="DeFi Yield Hunter"
+                  data-bot-plan="DeFi Protocols — Yield Farming & Liquidity"
+                  data-bot-min="$1,500">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- ScalpMaster Quick -->
+      <div class="bot-card" data-category="crypto">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#ef4444,#b91c1c);"><i class="fa-solid fa-bolt-lightning"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">ScalpMaster Quick</div>
+            <div class="bot-card-market"><i class="fa-solid fa-arrows-left-right"></i> Crypto Scalping</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Ultra-fast scalping bot executing hundreds of small trades per day on BTC and ETH perpetual futures. 1–5 minute chart mastery with AI pattern recognition.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+241%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">88.9%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">14.2%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">2,140</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge high">High</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$2,500</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="ScalpMaster Quick"
+                  data-bot-plan="Crypto Scalping — BTC & ETH Futures"
+                  data-bot-min="$2,500">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- Forex Precision Elite -->
+      <div class="bot-card" data-category="forex">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);"><i class="fa-solid fa-crosshairs"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">Forex Precision Elite</div>
+            <div class="bot-card-market"><i class="fa-solid fa-globe"></i> Major Forex Pairs</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Precision position trading on major pairs using ICT concepts, order blocks, and liquidity sweeps. Designed for consistent monthly returns with low volatility.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+112%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">97.1%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">2.9%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">143</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge low">Low</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$1,000</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="Forex Precision Elite"
+                  data-bot-plan="Major Forex Pairs — ICT Strategy"
+                  data-bot-min="$1,000">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- Stock Momentum Master -->
+      <div class="bot-card" data-category="stocks">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">Stock Momentum Master</div>
+            <div class="bot-card-market"><i class="fa-solid fa-building-columns"></i> Growth Stocks</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Captures momentum in high-growth tech stocks like NVDA, TSLA, and AAPL. Uses institutional order flow analysis and earnings season positioning.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+143%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">92.7%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">7.3%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">209</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge medium">Medium</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$1,200</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="Stock Momentum Master"
+                  data-bot-plan="Growth Stocks — NVDA, TSLA, AAPL"
+                  data-bot-min="$1,200">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+      <!-- IndexMaster Pro -->
+      <div class="bot-card" data-category="stocks">
+        <div class="bot-card-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,#14b8a6,#0f766e);"><i class="fa-solid fa-chart-area"></i></div>
+          <div class="bot-card-title-wrap">
+            <div class="bot-card-name">IndexMaster Pro</div>
+            <div class="bot-card-market"><i class="fa-solid fa-landmark"></i> Index Trading</div>
+          </div>
+          <span class="bot-status-badge"><i class="fa-solid fa-circle"></i> Available</span>
+        </div>
+        <div class="bot-card-body">
+          <p class="bot-card-desc">Trades US30, NAS100, and SPX500 indices using volatility bands and macro trend detection. Excellent during high-impact news events and Federal Reserve decisions.</p>
+          <div class="bot-stats-grid">
+            <div class="bot-stat">
+              <span class="bot-stat-val" style="color:var(--success);">+98%</span>
+              <span class="bot-stat-label">Annual ROI</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">93.5%</span>
+              <span class="bot-stat-label">Win Rate</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">6.2%</span>
+              <span class="bot-stat-label">Max Drawdown</span>
+            </div>
+            <div class="bot-stat">
+              <span class="bot-stat-val">317</span>
+              <span class="bot-stat-label">Total Trades</span>
+            </div>
+          </div>
+          <div class="bot-risk-row">
+            <span class="bot-risk-label">Risk Level</span>
+            <span class="bot-risk-badge medium">Medium</span>
+          </div>
+          <div class="bot-min-row">
+            <i class="fa-solid fa-wallet" style="color:var(--text-muted); font-size:0.8rem;"></i>
+            Min. Investment: <strong>$800</strong>
+          </div>
+        </div>
+        <div class="bot-card-footer">
+          <button class="btn btn-primary btn-full"
+                  data-modal="botActivateModal"
+                  data-bot-name="IndexMaster Pro"
+                  data-bot-plan="Index Trading — US30, NAS100, SPX500"
+                  data-bot-min="$800">
+            <i class="fa-solid fa-play"></i> Activate Bot
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /.bots-grid -->
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning" style="margin-top:32px;">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>
+        <strong>Risk Disclaimer</strong><br/>
+        All trading involves risk. Past performance of AI bots does not guarantee future results. Activate bots only with capital you can afford to lose. High-risk bots may experience significant drawdowns. Tesla Initiate is not liable for trading losses.
+      </div>
+    </div>
+
+  </div>
+</div><!-- /.dashboard-wrap -->
+
+<!-- ══════════════════════ BOT ACTIVATE MODAL ══════════════════════ -->
+<div class="modal-overlay" id="botActivateModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-robot" style="color:var(--accent); margin-right:8px;"></i>Activate Trading Bot</h3>
+      <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <form class="ajax-form">
+
+        <div class="form-section">
+          <div class="form-section-title">Bot Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Selected Bot</label>
+              <input type="text" id="botActivateName" class="form-control" readonly/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Market / Strategy</label>
+              <input type="text" id="botActivatePlan" class="form-control" readonly/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">Investment Settings</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Investment Amount (USD)</label>
+              <input type="number" class="form-control" placeholder="Enter amount" min="100" required/>
+              <div class="form-hint">
+                Minimum required: <strong id="botActivateMin">$500</strong> &nbsp;|&nbsp; Available balance: <strong>$45,230.50</strong>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duration</label>
+              <select class="form-control" required>
+                <option value="">— Select duration —</option>
+                <option value="30">30 Days</option>
+                <option value="60">60 Days</option>
+                <option value="90">90 Days</option>
+                <option value="180">180 Days</option>
+                <option value="365">365 Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Risk Tolerance</label>
+            <select class="form-control" required>
+              <option value="">— Select risk level —</option>
+              <option value="conservative">Conservative — Lower returns, minimal drawdown</option>
+              <option value="balanced">Balanced — Moderate returns and risk</option>
+              <option value="aggressive">Aggressive — Maximum returns, higher drawdown tolerance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">Notifications</div>
+          <div class="form-group">
+            <label class="form-label">Alert Preferences</label>
+            <select class="form-control">
+              <option value="all">All trades (entry & exit)</option>
+              <option value="daily">Daily summary only</option>
+              <option value="weekly">Weekly summary only</option>
+              <option value="none">No notifications</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Funds will be deducted from your wallet balance and managed by the selected bot. You may deactivate the bot at any time — active trades will be closed at market price. All trading is automated and executed 24/7.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fa-solid fa-robot"></i> Activate Bot Now
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+</head>
+<body class="auth-page">
+
+  <!-- Top logo bar -->
+  <header class="auth-topbar">
+    <a href="../index.html" class="auth-topbar-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="auth-topbar-logo-text">Tesla Initiate</span>
+    </a>
+    <a href="../index.html" class="auth-topbar-link">&#8592; Back to site</a>
+  </header>
+
+  <div class="auth-card">
+
+    <!-- Admin badge -->
+    <div style="display:flex;justify-content:center;">
+      <span class="admin-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        Admin Portal
+      </span>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="auth-title">Administrator Login</h1>
+    <p class="auth-subtitle">Restricted access — authorised personnel only</p>
+
+    <!-- Form -->
+    <form class="auth-form" id="adminLoginForm" novalidate>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Admin email</label>
+        <div class="input-wrap">
+          <i class="fa-regular fa-envelope input-icon"></i>
+          <input class="form-control" type="email" id="email" name="email"
+                 placeholder="admin@teslainitiate.com" autocomplete="email" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input class="form-control" type="password" id="password" name="password"
+                 placeholder="Enter admin password" autocomplete="current-password" required/>
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
+            <i class="fa-regular fa-eye" id="togglePwIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-forgot">
+        <a href="forgot-password.html">Forgot admin password?</a>
+      </div>
+
+      <button type="submit" class="btn-auth" id="submitBtn">
+        <i class="fa-solid fa-shield-halved"></i>
+        Access Admin Panel
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Not an admin? <a href="../login.html">User login</a>
+    </p>
+
+  </div>
+
+  <script>
+    document.getElementById('togglePw').addEventListener('click', function () {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('togglePwIcon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        pw.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating…';
+      // TODO: replace with real admin auth call
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Access Admin Panel';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

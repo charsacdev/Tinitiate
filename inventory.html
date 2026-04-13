@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tesla — Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  
+</head>
+<body class="page-inventory">
+
+  <!-- ═══ SHARED NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html" class="active">Inventory</a></li>
+      <li><a href="index.html#invest">Invest</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-acts">
+      <a href="login.html" class="btn-outline-sm">Login</a>
+      <a href="register.html" class="btn-red-sm">Sign Up</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mob-nav" id="mobNav">
+    <a href="index.html">Home</a>
+    <a href="inventory.html" class="active">Inventory</a>
+    <a href="index.html#invest">Invest</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <div class="mob-nav-btns">
+      <a href="login.html" class="btn-outline-sm">Login</a>
+      <a href="register.html" class="btn-red-sm">Sign Up</a>
+    </div>
+  </div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">2025 Collection</div>
+  <h1>Tesla Inventory</h1>
+  <p>Vehicles, energy systems, robotics &amp; batteries — all in one place.</p>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="pills" id="pills">
+      <button class="pill active" data-cat="all">All Products</button>
+      <button class="pill" data-cat="car">Cars</button>
+      <button class="pill" data-cat="energy">Energy</button>
+      <button class="pill" data-cat="robot">Robotics</button>
+      <button class="pill" data-cat="battery">Batteries</button>
+    </div>
+    <div class="sort-wrap">
+      <label for="sortSel">Sort</label>
+      <select id="sortSel">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name-asc">Name: A – Z</option>
+        <option value="name-desc">Name: Z – A</option>
+      </select>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+</div>
+
+<!-- GRID -->
+<main class="grid" id="grid"></main>
+
+<!-- PAGINATION -->
+<div class="pagination" id="pagination"></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-img-col">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <img class="modal-img" id="modalImg" src="" alt="" />
+    </div>
+    <div class="modal-info">
+      <span class="modal-category" id="modalCat"></span>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-spec-grid" id="modalSpecs"></div>
+      <div class="modal-price-row">
+        <span class="modal-price" id="modalPrice"></span>
+        <span class="modal-avail">● In Stock</span>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" id="modalOrder">Place Order</button>
+        <button class="btn-secondary" id="modalCartBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Added to cart</span>
+</div>
+
+<script>
+const PRODUCTS = [
+  // ── CARS ──
+  {
+    id: 1, cat: 'car', badge: 'bestseller',
+    name: 'Model S Plaid',
+    tagline: '0–60 mph in 1.99 seconds. The fastest production sedan ever.',
+    desc: 'Model S Plaid has the longest range of any electric vehicle and the quickest acceleration of any production car. A tri-motor AWD setup and carbon ceramic brakes deliver performance that redefines what a sedan can be.',
+    price: 89990,
+    img: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '396 mi' },
+      { label: '0–60 mph', value: '1.99 s' },
+      { label: 'Top Speed', value: '200 mph' },
+      { label: 'Motors', value: 'Tri Motor AWD' }
+    ]
+  },
+  {
+    id: 2, cat: 'car', badge: 'new',
+    name: 'Model 3 Highland',
+    tagline: 'Refreshed interior, longer range, bolder performance.',
+    desc: 'The 2024 Model 3 Highland brings a redesigned interior with ambient lighting, upgraded sound, and 18% more range on a single charge. Perfect for the daily commute or a cross-country road trip.',
+    price: 40240,
+    img: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '341 mi' },
+      { label: '0–60 mph', value: '4.2 s' },
+      { label: 'Autopilot', value: 'Standard' },
+      { label: 'Seats', value: '5' }
+    ]
+  },
+  {
+    id: 3, cat: 'car', badge: null,
+    name: 'Model X Plaid',
+    tagline: 'Ultimate SUV performance with Falcon Wing doors.',
+    desc: 'A 1,020 hp SUV that seats 7 adults. The Model X Plaid features Falcon Wing doors, a 17" cinematic display, and HEPA air filtration — combining luxury with record-breaking SUV performance.',
+    price: 99990,
+    img: 'https://images.unsplash.com/photo-1571987502227-9231b837d92a?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '333 mi' },
+      { label: '0–60 mph', value: '2.5 s' },
+      { label: 'Seats', value: '5–7' },
+      { label: 'Tow Rating', value: '5,000 lbs' }
+    ]
+  },
+  {
+    id: 4, cat: 'car', badge: 'bestseller',
+    name: 'Model Y Long Range',
+    tagline: "America's best-selling electric SUV, now with more range.",
+    desc: 'The most practical Tesla yet. Spacious, safe and with a 330-mile range, the Model Y Long Range AWD handles family life and weekend adventures with ease.',
+    price: 47990,
+    img: 'https://images.unsplash.com/photo-1625231338681-ce5ad6c58099?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '330 mi' },
+      { label: '0–60 mph', value: '4.8 s' },
+      { label: 'Cargo', value: '76 cu ft' },
+      { label: 'Seats', value: '5–7' }
+    ]
+  },
+  {
+    id: 5, cat: 'car', badge: 'new',
+    name: 'Cybertruck AWD',
+    tagline: 'Built for any planet. Uncompromising utility.',
+    desc: 'An exoskeleton of ultra-hard 30X cold-rolled stainless steel, adaptive air suspension, and dual motor AWD. The Cybertruck can tow up to 11,000 lbs and will take you anywhere — paved or not.',
+    price: 79990,
+    img: 'https://images.unsplash.com/photo-1702818827386-f9bbb6f1e2c0?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '340 mi' },
+      { label: '0–60 mph', value: '4.1 s' },
+      { label: 'Tow Rating', value: '11,000 lbs' },
+      { label: 'Vault', value: '6 ft bed' }
+    ]
+  },
+  {
+    id: 6, cat: 'car', badge: null,
+    name: 'Roadster 2025',
+    tagline: 'The quickest car ever made. Spaceship-level performance.',
+    desc: 'Sub 1-second 0–60, 250+ mph top speed, and a 620-mile range — the 2025 Roadster is the fastest production car on Earth. SpaceX Package available for rocket thruster technology.',
+    price: 200000,
+    img: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&q=80',
+    specs: [
+      { label: 'Range', value: '620 mi' },
+      { label: '0–60 mph', value: '< 1.0 s' },
+      { label: 'Top Speed', value: '250+ mph' },
+      { label: 'Seats', value: '4' }
+    ]
+  },
+
+  // ── ENERGY ──
+  {
+    id: 7, cat: 'energy', badge: 'bestseller',
+    name: 'Powerwall 3',
+    tagline: 'Home battery. Energy independence. 24/7 backup power.',
+    desc: 'Powerwall 3 is a fully integrated home energy storage system with a built-in inverter and solar gateway. It stores solar or grid energy and automatically powers your home during outages — no disruption.',
+    price: 9200,
+    img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80',
+    specs: [
+      { label: 'Capacity', value: '13.5 kWh' },
+      { label: 'Power', value: '11.5 kW' },
+      { label: 'Efficiency', value: '97.5%' },
+      { label: 'Warranty', value: '10 years' }
+    ]
+  },
+  {
+    id: 8, cat: 'energy', badge: 'new',
+    name: 'Solar Roof V4',
+    tagline: 'Durable solar tiles that look better than a conventional roof.',
+    desc: 'Tesla Solar Roof V4 generates clean energy with tempered glass solar tiles that are three times stronger than standard tiles. Seamlessly integrated with Powerwall for whole-home energy independence.',
+    price: 32000,
+    img: 'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=800&q=80',
+    specs: [
+      { label: 'Output', value: '10–20 kW' },
+      { label: 'Warranty', value: '25 years' },
+      { label: 'Wind Rating', value: '130 mph' },
+      { label: 'Hail Rating', value: 'Class 4' }
+    ]
+  },
+  {
+    id: 9, cat: 'energy', badge: null,
+    name: 'Megapack 2XL',
+    tagline: 'Utility-scale energy storage for a sustainable grid.',
+    desc: 'Megapack 2XL is Tesla\'s largest energy storage product, designed for utility-scale projects. Each unit stores 4 MWh of energy and can be deployed in months instead of years to stabilize power grids.',
+    price: 1500000,
+    img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80',
+    specs: [
+      { label: 'Capacity', value: '4 MWh' },
+      { label: 'Power', value: '1.9 MW' },
+      { label: 'Form Factor', value: 'Containerized' },
+      { label: 'Lifecycle', value: '20+ years' }
+    ]
+  },
+
+  // ── ROBOTICS ──
+  {
+    id: 10, cat: 'robot', badge: 'new',
+    name: 'Optimus Gen 2',
+    tagline: 'A general-purpose humanoid robot built for real work.',
+    desc: 'Optimus Gen 2 stands 5\'8" and weighs 125 lbs. Powered by Tesla\'s Full Self-Driving computer and trained with the same AI used in Tesla vehicles, it can walk, carry objects, and perform complex repetitive tasks.',
+    price: 20000,
+    img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80',
+    specs: [
+      { label: 'Height', value: "5'8\"" },
+      { label: 'Payload', value: '20 lbs' },
+      { label: 'Speed', value: '5 mph' },
+      { label: 'Battery', value: '2.3 kWh' }
+    ]
+  },
+  {
+    id: 11, cat: 'robot', badge: null,
+    name: 'Robot Ultimus',
+    tagline: 'Industrial-grade robotics with neural-net control.',
+    desc: 'Robot Ultimus is Tesla\'s heavy-duty autonomous robotic platform designed for manufacturing and logistics. With 22 degrees of freedom, neural-network-driven motion planning, and 100 lb payload capacity, it replaces entire assembly line stations.',
+    price: 75000,
+    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+    specs: [
+      { label: 'DOF', value: '22' },
+      { label: 'Payload', value: '100 lbs' },
+      { label: 'Precision', value: '±0.1 mm' },
+      { label: 'Uptime', value: '99.9%' }
+    ]
+  },
+
+  // ── BATTERIES ──
+  {
+    id: 12, cat: 'battery', badge: 'new',
+    name: '4680 Cell Pack',
+    tagline: "Tesla's revolutionary structural battery pack.",
+    desc: 'The 4680 cell is 5× the energy capacity of the previous 2170 cell, with 6× the power and enables a 16% range increase. Used in Cybertruck and Model Y, this pack replaces the traditional chassis floor.',
+    price: 4500,
+    img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80',
+    specs: [
+      { label: 'Cell Size', value: '46×80 mm' },
+      { label: 'Energy', value: '5× 2170' },
+      { label: 'Density', value: '380 Wh/kg' },
+      { label: 'Cycle Life', value: '1,000+' }
+    ]
+  },
+  {
+    id: 13, cat: 'battery', badge: 'bestseller',
+    name: 'Lithium Iron Pack',
+    tagline: 'Long-life LFP chemistry for stationary storage.',
+    desc: 'Tesla\'s LFP (Lithium Iron Phosphate) battery pack is optimized for stationary energy storage and fleet vehicles. It is thermally stable, has zero risk of thermal runaway, and can be charged to 100% daily without capacity loss.',
+    price: 3200,
+    img: 'https://images.unsplash.com/photo-1620714223084-8fcacc2020fd?w=800&q=80',
+    specs: [
+      { label: 'Chemistry', value: 'LFP' },
+      { label: 'Capacity', value: '82 kWh' },
+      { label: 'Cycle Life', value: '3,000+' },
+      { label: 'Temp Range', value: '-20°C – 60°C' }
+    ]
+  },
+  {
+    id: 14, cat: 'battery', badge: null,
+    name: 'Semi Battery System',
+    tagline: '900 kWh for 500 miles of truck range.',
+    desc: 'The Tesla Semi battery system uses a high-density pack arrangement with active thermal management and regenerative braking that can recover up to 98% of kinetic energy. Charges from 0 to 70% in 30 minutes at a Megacharger.',
+    price: 48000,
+    img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
+    specs: [
+      { label: 'Capacity', value: '900 kWh' },
+      { label: 'Range', value: '500 mi' },
+      { label: 'Charge Time', value: '30 min (70%)' },
+      { label: 'Weight', value: '4,200 lbs' }
+    ]
+  },
+  {
+    id: 15, cat: 'battery', badge: 'new',
+    name: 'Powerwall+ Bundle',
+    tagline: 'Three Powerwalls + gateway for whole-home coverage.',
+    desc: 'The Powerwall+ Bundle includes three Powerwall 3 units pre-configured for whole-home backup with a 3-phase gateway. Ideal for larger homes, EV charging and solar setups.',
+    price: 24500,
+    img: 'https://images.unsplash.com/photo-1545208642-f12fdadd26cb?w=800&q=80',
+    specs: [
+      { label: 'Total Capacity', value: '40.5 kWh' },
+      { label: 'Peak Power', value: '34.5 kW' },
+      { label: 'Units', value: '3 × Powerwall 3' },
+      { label: 'Warranty', value: '10 years' }
+    ]
+  }
+];
+
+const PER_PAGE = 6;
+let filtered = [...PRODUCTS];
+let currentPage = 1;
+let currentCat = 'all';
+let currentSort = 'default';
+let cart = [];
+let activeProduct = null;
+
+const grid = document.getElementById('grid');
+const paginationEl = document.getElementById('pagination');
+const resultCountEl = document.getElementById('resultCount');
+const overlay = document.getElementById('overlay');
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+
+function fmt(n) {
+  if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+  return '$' + n.toLocaleString();
+}
+
+function applyFilters() {
+  let data = currentCat === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p => p.cat === currentCat);
+  if (currentSort === 'price-asc') data.sort((a,b) => a.price - b.price);
+  else if (currentSort === 'price-desc') data.sort((a,b) => b.price - a.price);
+  else if (currentSort === 'name-asc') data.sort((a,b) => a.name.localeCompare(b.name));
+  else if (currentSort === 'name-desc') data.sort((a,b) => b.name.localeCompare(a.name));
+  filtered = data;
+  currentPage = 1;
+  render();
+}
+
+function render() {
+  const total = filtered.length;
+  const pages = Math.ceil(total / PER_PAGE);
+  const start = (currentPage - 1) * PER_PAGE;
+  const slice = filtered.slice(start, start + PER_PAGE);
+
+  resultCountEl.textContent = `${total} product${total !== 1 ? 's' : ''}`;
+
+  if (slice.length === 0) {
+    grid.innerHTML = `<div class="empty"><h3>No products found</h3><p>Try a different category or sort.</p></div>`;
+  } else {
+    grid.innerHTML = slice.map(p => `
+      <article class="card" data-id="${p.id}">
+        <div class="card-img-wrap">
+          <img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy" />
+          ${p.badge ? `<span class="card-badge ${p.badge}">${p.badge === 'bestseller' ? 'Best Seller' : 'New'}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <span class="card-category">${catLabel(p.cat)}</span>
+          <h3 class="card-name">${p.name}</h3>
+          <p class="card-tagline">${p.tagline}</p>
+          <div class="card-specs">
+            ${p.specs.slice(0,2).map(s => `<div class="spec"><strong>${s.value}</strong>${s.label}</div>`).join('')}
+          </div>
+          <div class="card-footer">
+            <div class="card-price">
+              ${fmt(p.price)}
+              <sub>Starting price</sub>
+            </div>
+            <button class="btn-order" data-id="${p.id}">Place Order</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  renderPagination(pages);
+
+  // Card click → open modal
+  grid.querySelectorAll('.card').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.btn-order')) return;
+      openModal(+el.dataset.id);
+    });
+  });
+
+  // Order button on card
+  grid.querySelectorAll('.btn-order').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const p = PRODUCTS.find(x => x.id === +btn.dataset.id);
+      openModal(p.id);
+    });
+  });
+}
+
+function catLabel(cat) {
+  return { car: 'Vehicle', energy: 'Energy', robot: 'Robotics', battery: 'Battery' }[cat] || cat;
+}
+
+function renderPagination(pages) {
+  if (pages <= 1) { paginationEl.innerHTML = ''; return; }
+  let html = `<button class="page-btn" id="prevBtn" ${currentPage === 1 ? 'disabled' : ''}>&#8592;</button>`;
+  for (let i = 1; i <= pages; i++) {
+    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+  }
+  html += `<button class="page-btn" id="nextBtn" ${currentPage === pages ? 'disabled' : ''}>&#8594;</button>`;
+  paginationEl.innerHTML = html;
+
+  paginationEl.querySelector('#prevBtn').addEventListener('click', () => { currentPage--; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  paginationEl.querySelector('#nextBtn').addEventListener('click', () => { currentPage++; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  paginationEl.querySelectorAll('[data-page]').forEach(btn => {
+    btn.addEventListener('click', () => { currentPage = +btn.dataset.page; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+// Pills
+document.getElementById('pills').addEventListener('click', e => {
+  const pill = e.target.closest('.pill');
+  if (!pill) return;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  currentCat = pill.dataset.cat;
+  applyFilters();
+});
+
+// Sort
+document.getElementById('sortSel').addEventListener('change', e => {
+  currentSort = e.target.value;
+  applyFilters();
+});
+
+// Modal
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  activeProduct = p;
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalImg').alt = p.name;
+  document.getElementById('modalCat').textContent = catLabel(p.cat);
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalPrice').textContent = fmt(p.price);
+  document.getElementById('modalSpecs').innerHTML = p.specs.map(s => `
+    <div class="modal-spec-item">
+      <div class="modal-spec-label">${s.label}</div>
+      <div class="modal-spec-value">${s.value}</div>
+    </div>
+  `).join('');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.getElementById('modalOrder').addEventListener('click', () => {
+  if (!activeProduct) return;
+  closeModal();
+  showToast(`Order placed for ${activeProduct.name}!`);
+});
+
+document.getElementById('modalCartBtn').addEventListener('click', () => {
+  if (!activeProduct) return;
+  cart.push(activeProduct);
+  updateCartCount();
+  closeModal();
+  showToast(`${activeProduct.name} added to cart`);
+});
+
+function updateCartCount() {
+  const el = document.getElementById('cartCount');
+  el.textContent = cart.length;
+  el.classList.toggle('visible', cart.length > 0);
+}
+
+let toastTimer;
+function showToast(msg) {
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Init
+applyFilters();
+</script>
+
+  <!-- ═══ SHARED FOOTER ═══ -->
+  <footer>
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+          <span class="nav-logo-text">Tesla Initiate</span>
+        </a>
+        <p>Your all-in-one investment platform powered by Tesla technology — stocks, crypto, EVs, solar, and robotics. Trusted by investors in 89+ countries.</p>
+        <div class="ft-socials">
+          <a href="#" class="s-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html#invest">Investments</a></li>
+          <li><a href="index.html#invest">Stock Trading</a></li>
+          <li><a href="#">Crypto Wallet</a></li>
+          <li><a href="inventory.html">EV Marketplace</a></li>
+          <li><a href="index.html#invest">Solar &amp; Energy</a></li>
+          <li><a href="index.html#invest">Optimus Robotics</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="#">Risk Disclosure</a></li>
+          <li><a href="#">AML Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span class="ft-copy">&copy; 2026 Tesla Initiate. All rights reserved.</span>
+      <span class="ft-risk"><strong>Risk Warning:</strong> Trading and investing involve
+        significant risk. Past performance is not indicative of future results.
+        Please read our full risk disclosure before committing any funds.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

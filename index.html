@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tesla Initiate — Invest. Trade. Drive.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <!-- Tesla-style SVG logo matching other pages -->
+  <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="inventory.html">Inventory</a></li>
+    <li><a href="#invest">Invest</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+  </ul>
+
+  <div class="nav-acts">
+    <a href="login.html" class="btn-outline-sm">Login</a>
+    <a href="register.html" class="btn-red-sm">Sign Up</a>
+  </div>
+
+  <button class="burger" id="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="index.html" class="active">Home</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="#invest">Invest</a>
+  <a href="#plans">Plans</a>
+  <a href="about.html">About</a>
+  <a href="faq.html">FAQ</a>
+  <div class="mob-nav-btns">
+    <a href="login.html" class="btn-outline-sm">Login</a>
+    <a href="register.html" class="btn-red-sm">Sign Up</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO CAROUSEL (5 slides)
+═══════════════════════════════════════════ -->
+<section class="hero" id="heroSection" style="padding:0; margin-top:64px;">
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- SLIDE 1 — Invest / Trading -->
+      <div class="carousel-slide slide-invest">
+        <div class="slide-body">
+          <div class="slide-eyebrow"><span class="dot"></span>Next-Gen Investment Platform</div>
+          <h1 class="slide-title">Invest. Trade.<br><em>Drive.</em></h1>
+          <p class="slide-sub">All-in-one platform giving you exclusive access to EV investments, live stock trading, and VIP experiences across 89+ countries.</p>
+          <div class="slide-cta">
+            <a href="#plans" class="btn-hero-red"><i class="fas fa-rocket"></i> Start Investing</a>
+            <a href="#about" class="btn-hero-ghost"><i class="fas fa-play-circle"></i> How It Works</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — Tesla EVs -->
+      <div class="carousel-slide slide-cars">
+        <div class="slide-body">
+          <div class="slide-eyebrow"><span class="dot"></span>EV Marketplace</div>
+          <h1 class="slide-title">Premium EVs.<br><em>Exclusive Deals.</em></h1>
+          <p class="slide-sub">Browse our curated Tesla inventory — Model S, X, 3, Y and Cybertruck. Flexible financing, zero-emission luxury at your fingertips.</p>
+          <div class="slide-cta">
+            <a href="inventory.html" class="btn-hero-red"><i class="fas fa-car"></i> Browse Inventory</a>
+            <a href="#vehicles" class="btn-hero-ghost"><i class="fas fa-info-circle"></i> View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — Solar Panels -->
+      <div class="carousel-slide slide-solar">
+        <div class="slide-body">
+          <div class="slide-eyebrow"><span class="dot"></span>Clean Energy Solutions</div>
+          <h1 class="slide-title">Power Your<br><em>Future. Sustainably.</em></h1>
+          <p class="slide-sub">Invest in Tesla Solar Panels and Powerwall. Generate your own clean energy, reduce costs, and earn returns on sustainable infrastructure.</p>
+          <div class="slide-cta">
+            <a href="#invest" class="btn-hero-red"><i class="fas fa-solar-panel"></i> Explore Solar</a>
+            <a href="#plans" class="btn-hero-ghost"><i class="fas fa-leaf"></i> Green Plans</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — Optimus Robot -->
+      <div class="carousel-slide slide-robot">
+        <div class="slide-body">
+          <div class="slide-eyebrow"><span class="dot"></span>Tesla Optimus — The Future is Now</div>
+          <h1 class="slide-title">Invest in<br><em>Tomorrow's Tech.</em></h1>
+          <p class="slide-sub">The Tesla Optimus humanoid robot is redefining automation. Get early access to robotics investment portfolios and shape the next industrial revolution.</p>
+          <div class="slide-cta">
+            <a href="#plans" class="btn-hero-red"><i class="fas fa-robot"></i> Invest in Robotics</a>
+            <a href="#invest" class="btn-hero-ghost"><i class="fas fa-microchip"></i> Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 — Crypto / Wallet -->
+      <div class="carousel-slide slide-crypto">
+        <div class="slide-body">
+          <div class="slide-eyebrow"><span class="dot"></span>Crypto &amp; Digital Assets</div>
+          <h1 class="slide-title">Trade Crypto.<br><em>Earn More.</em></h1>
+          <p class="slide-sub">Military-grade crypto wallet with instant deposits and withdrawals. Bitcoin, Ethereum, USDT and 50+ assets — all managed from one dashboard.</p>
+          <div class="slide-cta">
+            <a href="#" class="btn-hero-red"><i class="fab fa-bitcoin"></i> Open Wallet</a>
+            <a href="#plans" class="btn-hero-ghost"><i class="fas fa-chart-line"></i> View Plans</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /carousel-track -->
+  </div>
+
+  <!-- Arrow controls -->
+  <button class="c-arrow prev" id="cPrev" aria-label="Previous slide">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="c-arrow next" id="cNext" aria-label="Next slide">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+
+  <!-- Dot indicators -->
+  <div class="c-dots" id="cDots">
+    <button class="c-dot on" data-i="0" aria-label="Slide 1"></button>
+    <button class="c-dot"    data-i="1" aria-label="Slide 2"></button>
+    <button class="c-dot"    data-i="2" aria-label="Slide 3"></button>
+    <button class="c-dot"    data-i="3" aria-label="Slide 4"></button>
+    <button class="c-dot"    data-i="4" aria-label="Slide 5"></button>
+  </div>
+
+  <!-- Slide counter -->
+  <div class="c-counter" id="cCounter">
+    <span>01</span> / 05
+  </div>
+
+  <!-- Progress bar -->
+  <div class="c-progress" id="cProgress"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════════ -->
+<div class="stats-bar rv">
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+    <div>
+      <div class="stat-num" data-count="89">0</div>
+      <div class="stat-lbl">Countries Served</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+    <div>
+      <div class="stat-num" data-count="90">0</div>
+      <div class="stat-lbl">Signal Accuracy %</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-num" data-count="13">0</div>
+      <div class="stat-lbl">K+ Active Traders</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon"><i class="fas fa-award"></i></div>
+    <div>
+      <div class="stat-num" data-count="10">0</div>
+      <div class="stat-lbl">K+ Years Experience</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FEATURES
+═══════════════════════════════════════════ -->
+<section id="invest">
+  <div class="sec-eyebrow">What We Offer</div>
+  <h2 class="sec-title">A Complete <span>Financial Ecosystem</span></h2>
+  <p class="sec-lead">Everything you need to grow, manage, and protect your wealth — in one seamless platform built for the future.</p>
+
+  <div class="feat-grid">
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fas fa-chart-pie"></i></div>
+      <h3>Smart Investments</h3>
+      <p>Automated flexible plans with recurring contributions, compounding returns, and real-time portfolio tracking.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fas fa-solar-panel"></i></div>
+      <h3>Solar &amp; Energy</h3>
+      <p>Tesla Solar Panel and Powerwall investment portfolios. Earn returns while contributing to a sustainable future.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fas fa-robot"></i></div>
+      <h3>Robotics (Optimus)</h3>
+      <p>Early-access investment pools in Tesla's Optimus humanoid robot — positioned at the forefront of AI and automation.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fab fa-bitcoin"></i></div>
+      <h3>Crypto Wallet</h3>
+      <p>Seamless crypto deposits and withdrawals with military-grade security. 50+ assets, instant transactions.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Live Stock Trading</h3>
+      <p>Real-time quotes, AI-curated news, and intelligent watchlists. 90% signal accuracy keeps you ahead of the market.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="feat-card rv">
+      <div class="feat-icon"><i class="fas fa-car-side"></i></div>
+      <h3>EV Marketplace</h3>
+      <p>Curated Tesla lineup — Model S, X, 3, Y, Cybertruck. Flexible financing, zero-emission luxury, and VIP delivery.</p>
+      <div class="feat-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     QUICK ACCESS
+═══════════════════════════════════════════ -->
+<section class="quick-sec">
+  <div class="sec-eyebrow">Quick Access</div>
+  <h2 class="sec-title">Everything at <span>Your Fingertips</span></h2>
+
+  <div class="quick-grid">
+    <a href="#" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-wallet"></i></div>
+      <div class="q-name">Wallet</div>
+      <div class="q-sub">Fund / Withdraw</div>
+    </a>
+    <a href="#plans" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-seedling"></i></div>
+      <div class="q-name">Investments</div>
+      <div class="q-sub">Create Plans</div>
+    </a>
+    <a href="inventory.html" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-car"></i></div>
+      <div class="q-name">Inventory</div>
+      <div class="q-sub">Browse Vehicles</div>
+    </a>
+    <a href="#" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="q-name">Portfolio</div>
+      <div class="q-sub">Track Performance</div>
+    </a>
+    <a href="#invest" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-solar-panel"></i></div>
+      <div class="q-name">Solar</div>
+      <div class="q-sub">Energy Plans</div>
+    </a>
+    <a href="#invest" class="q-card rv">
+      <div class="q-icon"><i class="fas fa-robot"></i></div>
+      <div class="q-name">Optimus</div>
+      <div class="q-sub">Robotics Pool</div>
+    </a>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     VEHICLES
+═══════════════════════════════════════════ -->
+<section id="vehicles">
+  <div class="sec-eyebrow">EV Marketplace</div>
+  <h2 class="sec-title">Featured <span>Vehicles</span></h2>
+  <p class="sec-lead">Invest in premium EVs or drive away today. Flexible financing and VIP delivery available on every model.</p>
+
+  <div class="v-grid">
+    <div class="v-card rv">
+      <div class="v-img-wrap">
+        <img src="assets/images/vehicle-modelx.jpg" alt="Tesla Model X" loading="lazy"/>
+        <span class="v-badge">Available</span>
+      </div>
+      <div class="v-body">
+        <div class="v-name">Tesla Model X</div>
+        <div class="v-price">from $36,000</div>
+        <div class="v-specs">
+          <span class="v-spec"><i class="fas fa-bolt"></i> 670 mi range</span>
+          <span class="v-spec"><i class="fas fa-tachometer-alt"></i> 3.9s 0-60</span>
+          <span class="v-spec"><i class="fas fa-users"></i> 7 seats</span>
+        </div>
+        <button class="btn-v">View Details &rarr;</button>
+      </div>
+    </div>
+
+    <div class="v-card rv">
+      <div class="v-img-wrap">
+        <img src="assets/images/vehicle-plaid.jpg" alt="Tesla Model X Plaid" loading="lazy"/>
+        <span class="v-badge">Plaid</span>
+      </div>
+      <div class="v-body">
+        <div class="v-name">Tesla Model X Plaid</div>
+        <div class="v-price">from $94,990</div>
+        <div class="v-specs">
+          <span class="v-spec"><i class="fas fa-bolt"></i> 333 mi range</span>
+          <span class="v-spec"><i class="fas fa-tachometer-alt"></i> 2.5s 0-60</span>
+          <span class="v-spec"><i class="fas fa-star"></i> Tri-Motor</span>
+        </div>
+        <button class="btn-v">View Details &rarr;</button>
+      </div>
+    </div>
+
+    <div class="v-card rv">
+      <div class="v-img-wrap">
+        <img src="assets/images/vehicle-model3.jpg" alt="Tesla Model 3" loading="lazy"/>
+        <span class="v-badge">New</span>
+      </div>
+      <div class="v-body">
+        <div class="v-name">Tesla Model 3</div>
+        <div class="v-price">from $40,240</div>
+        <div class="v-specs">
+          <span class="v-spec"><i class="fas fa-bolt"></i> 358 mi range</span>
+          <span class="v-spec"><i class="fas fa-tachometer-alt"></i> 3.1s 0-60</span>
+          <span class="v-spec"><i class="fas fa-leaf"></i> AWD</span>
+        </div>
+        <button class="btn-v">View Details &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTMENT PLANS
+═══════════════════════════════════════════ -->
+<section class="plans-sec" id="plans">
+  <div class="sec-eyebrow">Investment Plans</div>
+  <h2 class="sec-title">Choose Your <span>Growth Tier</span></h2>
+  <p class="sec-lead">Flexible plans built for every ambition — from first-time investors to institutional portfolios.</p>
+
+  <div class="plans-grid">
+    <div class="p-card rv">
+      <div class="p-tier">Starter</div>
+      <div class="p-amt">$500</div>
+      <div class="p-ret">Up to 8% monthly</div>
+      <ul class="p-list">
+        <li><i class="fas fa-check-circle"></i>Basic instruments</li>
+        <li><i class="fas fa-check-circle"></i>Email support</li>
+        <li><i class="fas fa-check-circle"></i>Education center</li>
+        <li><i class="fas fa-check-circle"></i>Weekly reports</li>
+      </ul>
+      <button class="btn-p bp-ghost">Get Started</button>
+    </div>
+
+    <div class="p-card rv">
+      <div class="p-tier">Growth</div>
+      <div class="p-amt">$5,000</div>
+      <div class="p-ret">Up to 14% monthly</div>
+      <ul class="p-list">
+        <li><i class="fas fa-check-circle"></i>All instrument types</li>
+        <li><i class="fas fa-check-circle"></i>Priority support</li>
+        <li><i class="fas fa-check-circle"></i>Education center</li>
+        <li><i class="fas fa-check-circle"></i>Daily reports</li>
+      </ul>
+      <button class="btn-p bp-ghost">Get Started</button>
+    </div>
+
+    <div class="p-card hot rv">
+      <div class="p-hot-badge">Most Popular</div>
+      <div class="p-tier">Pro</div>
+      <div class="p-amt">$25,000</div>
+      <div class="p-ret">Up to 22% monthly</div>
+      <ul class="p-list">
+        <li><i class="fas fa-check-circle"></i>Full instrument access</li>
+        <li><i class="fas fa-check-circle"></i>24/7 live support</li>
+        <li><i class="fas fa-check-circle"></i>Dedicated manager</li>
+        <li><i class="fas fa-check-circle"></i>Real-time analytics</li>
+        <li><i class="fas fa-check-circle"></i>VIP events access</li>
+      </ul>
+      <button class="btn-p bp-red">Get Started</button>
+    </div>
+
+    <div class="p-card rv">
+      <div class="p-tier">Elite</div>
+      <div class="p-amt">$100,000</div>
+      <div class="p-ret">Up to 30% monthly</div>
+      <ul class="p-list">
+        <li><i class="fas fa-check-circle"></i>All Pro features</li>
+        <li><i class="fas fa-check-circle"></i>Private portfolio</li>
+        <li><i class="fas fa-check-circle"></i>Hedge fund access</li>
+        <li><i class="fas fa-check-circle"></i>Concierge support</li>
+      </ul>
+      <button class="btn-p bp-ghost">Get Started</button>
+    </div>
+
+    <div class="p-card rv">
+      <div class="p-tier">Institutional</div>
+      <div class="p-amt">$1M+</div>
+      <div class="p-ret">Custom returns</div>
+      <ul class="p-list">
+        <li><i class="fas fa-check-circle"></i>Bespoke strategy</li>
+        <li><i class="fas fa-check-circle"></i>White-glove service</li>
+        <li><i class="fas fa-check-circle"></i>Custom instruments</li>
+        <li><i class="fas fa-check-circle"></i>Direct exec line</li>
+      </ul>
+      <button class="btn-p bp-ghost">Contact Us</button>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════ -->
+<section id="about">
+  <div class="hiw-head">
+    <div class="sec-eyebrow">How It Works</div>
+    <h2 class="sec-title">Up &amp; Running in <span>3 Simple Steps</span></h2>
+    <p class="sec-lead">From registration to your first return — the whole journey takes minutes, not days.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step rv">
+      <div class="step-num">01</div>
+      <h3>Create Account</h3>
+      <p>Sign up in under 2 minutes. Verify your identity and choose your investment profile to get started.</p>
+    </div>
+    <div class="step rv">
+      <div class="step-num">02</div>
+      <h3>Fund Your Wallet</h3>
+      <p>Deposit via bank transfer, credit card, or crypto. Funds are secured and instantly available to deploy.</p>
+    </div>
+    <div class="step rv">
+      <div class="step-num">03</div>
+      <h3>Start Trading</h3>
+      <p>Choose a plan, set your strategy, and watch your portfolio grow with real-time analytics at your side.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS SLIDER
+═══════════════════════════════════════════ -->
+<section class="testi-sec" id="testimonials">
+  <div class="sec-eyebrow">Client Stories</div>
+  <h2 class="sec-title">Trusted by Investors <span>Worldwide</span></h2>
+  <p class="sec-lead">Real results from real people — across 89 countries and counting.</p>
+
+  <div class="t-outer">
+    <div class="t-track" id="tTrack">
+
+      <div class="t-card">
+        <span class="t-qq">"</span>
+        <div class="t-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="t-txt">The automation on this platform is next level. My portfolio grew 34% in just three months without me lifting a finger. The signal accuracy speaks for itself — I've tried others and nothing comes close.</p>
+        <div class="t-who">
+          <div class="t-av">JM</div>
+          <div><div class="t-name">James Moretti</div><div class="t-role">Retail Investor · USA</div></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <span class="t-qq">"</span>
+        <div class="t-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="t-txt">The customer support team is outstanding — available around the clock and genuinely helpful. The EV marketplace feature is a brilliant touch that sets Tesla Initiate apart from every competitor.</p>
+        <div class="t-who">
+          <div class="t-av">SK</div>
+          <div><div class="t-name">Sofia Kwan</div><div class="t-role">Portfolio Manager · Singapore</div></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <span class="t-qq">"</span>
+        <div class="t-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <p class="t-txt">Moved from a traditional broker and couldn't be happier. The crypto wallet integration alone saved me hours every week. The Pro plan's dedicated manager is worth every cent of the premium.</p>
+        <div class="t-who">
+          <div class="t-av">DO</div>
+          <div><div class="t-name">Daniel Osei</div><div class="t-role">Entrepreneur · Ghana</div></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <span class="t-qq">"</span>
+        <div class="t-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="t-txt">I started with the Starter plan and within 6 months upgraded to Elite. The compounding returns are real, and the Optimus robotics pool has been my best-performing asset this year. Incredible platform.</p>
+        <div class="t-who">
+          <div class="t-av">AP</div>
+          <div><div class="t-name">Anastasia Petrov</div><div class="t-role">Tech Executive · Germany</div></div>
+        </div>
+      </div>
+
+    </div><!-- /t-track -->
+  </div>
+
+  <div class="t-controls">
+    <div class="t-dots" id="tDots">
+      <button class="t-dot on" data-i="0"></button>
+      <button class="t-dot"    data-i="1"></button>
+      <button class="t-dot"    data-i="2"></button>
+      <button class="t-dot"    data-i="3"></button>
+    </div>
+    <div class="t-navs">
+      <button class="t-nav" id="tPrev"><i class="fas fa-arrow-left"></i></button>
+      <button class="t-nav" id="tNext"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ═══════════════════════════════════════════
+     CTA BAND
+═══════════════════════════════════════════ -->
+<section class="cta-sec">
+  <div class="cta-inner rv">
+    <h2>Ready to Build Your <span>Financial Future?</span></h2>
+    <p>Join 13,000+ active traders across 89 countries already growing their wealth with Tesla Initiate.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-hero-red"><i class="fas fa-rocket"></i> Create Free Account</a>
+      <a href="#plans" class="btn-hero-ghost"><i class="fas fa-chart-bar"></i> Compare Plans</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="index.html" class="nav-logo">
+          <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+          <span class="nav-logo-text">Tesla Initiate</span>
+        </a>
+      <p>Your all-in-one investment platform powered by Tesla technology — stocks, crypto, EVs, solar, and robotics. Trusted by investors in 89+ countries.</p>
+      <div class="ft-socials">
+        <a href="#" class="s-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="s-btn"><i class="fab fa-telegram"></i></a>
+        <a href="#" class="s-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="s-btn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="s-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="ft-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#invest">Investments</a></li>
+        <li><a href="#invest">Stock Trading</a></li>
+        <li><a href="#">Crypto Wallet</a></li>
+        <li><a href="inventory.html">EV Marketplace</a></li>
+        <li><a href="#invest">Solar &amp; Energy</a></li>
+        <li><a href="#invest">Optimus Robotics</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="#">Risk Disclosure</a></li>
+        <li><a href="#">AML Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ft-bottom">
+    <span class="ft-copy">&copy; 2026 Tesla Initiate. All rights reserved.</span>
+    <span class="ft-risk"><strong>Risk Warning:</strong> Trading and investing involve significant risk. Past performance is not indicative of future results. Please read our full risk disclosure before committing any funds.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body class="auth-page">
+
+  <!-- Top logo bar -->
+  <header class="auth-topbar">
+    <a href="index.html" class="auth-topbar-logo">
+      <img src="assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="auth-topbar-logo-text">Tesla Initiate</span>
+    </a>
+    <a href="index.html" class="auth-topbar-link">&#8592; Back to site</a>
+  </header>
+
+  <div class="auth-card" style="max-width:500px;">
+
+    <!-- Heading -->
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-subtitle">Start investing in Tesla vehicles today</p>
+
+    <!-- Form -->
+    <form class="auth-form" id="registerForm" novalidate>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="firstName">First name</label>
+          <div class="input-wrap">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input class="form-control" type="text" id="firstName" name="firstName"
+                   placeholder="John" autocomplete="given-name" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lastName">Last name</label>
+          <div class="input-wrap">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input class="form-control" type="text" id="lastName" name="lastName"
+                   placeholder="Doe" autocomplete="family-name" required/>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <div class="input-wrap">
+          <i class="fa-regular fa-envelope input-icon"></i>
+          <input class="form-control" type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="email" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone number</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-phone input-icon"></i>
+          <input class="form-control" type="tel" id="phone" name="phone"
+                 placeholder="+1 (555) 000-0000" autocomplete="tel"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input class="form-control" type="password" id="password" name="password"
+                 placeholder="Create a strong password" autocomplete="new-password" required/>
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
+            <i class="fa-regular fa-eye" id="togglePwIcon"></i>
+          </button>
+        </div>
+        <div class="pw-strength">
+          <div class="pw-strength-bar">
+            <div class="pw-strength-fill" id="strengthFill"></div>
+          </div>
+          <p class="pw-strength-label" id="strengthLabel"></p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input class="form-control" type="password" id="confirmPassword" name="confirmPassword"
+                 placeholder="Repeat your password" autocomplete="new-password" required/>
+        </div>
+      </div>
+
+      <label class="form-check">
+        <input type="checkbox" id="terms" required/>
+        <span class="form-check-label">
+          I agree to the <a href="terms.html" target="_blank">Terms of Service</a>
+          and <a href="privacy.html" target="_blank">Privacy Policy</a>
+        </span>
+      </label>
+
+      <button type="submit" class="btn-auth" id="submitBtn">
+        <i class="fa-solid fa-user-plus"></i>
+        Create Account
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Already have an account? <a href="login.html">Sign in</a>
+    </p>
+
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePw').addEventListener('click', function () {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('togglePwIcon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        pw.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    });
+
+    // Password strength meter
+    document.getElementById('password').addEventListener('input', function () {
+      const val = this.value;
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      let score = 0;
+      if (val.length >= 8)  score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const levels = [
+        { pct: '0%',   color: 'transparent', text: '' },
+        { pct: '30%',  color: '#e31937',      text: 'Weak' },
+        { pct: '55%',  color: '#f59e0b',      text: 'Fair' },
+        { pct: '80%',  color: '#10b981',      text: 'Good' },
+        { pct: '100%', color: '#10b981',      text: 'Strong' },
+      ];
+      fill.style.width     = levels[score].pct;
+      fill.style.background = levels[score].color;
+      label.textContent    = levels[score].text;
+    });
+
+    // Form submit
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';
+      // TODO: replace with real registration call
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

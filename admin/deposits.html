@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deposits — Tesla Initiate Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <a href="index.html" class="nav-logo"><img src="../assets/images/logo.png" alt="Tesla Initiate"/><span class="nav-logo-text">Tesla Initiate</span></a>
+    <span class="admin-label">ADMIN</span>
+  </div>
+  <div class="navbar-crumb"><span>Deposits</span></div>
+  <div class="navbar-right">
+    <div class="nav-icon-btn"><i class="fa-regular fa-bell"></i><span class="nav-badge">5</span></div>
+    <div class="dropdown" id="adminDropdown">
+      <div class="nav-user" data-dropdown="adminDropdown">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="nav-user-avatar"/>
+        <span class="nav-user-name">Super Admin</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Super Admin</div>
+      <div class="sidebar-user-role">admin@teslainitiate.com</div>
+      <div class="sidebar-user-badges"><span class="sidebar-badge sb-admin"><i class="fa-solid fa-shield-halved"></i> ADMIN</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="index.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="users.html" class="sidebar-link"><i class="fa-solid fa-users"></i><span class="sidebar-link-text">Users</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposits.html" class="sidebar-link active"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Deposits</span></a>
+    <a href="withdrawals.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Store</div>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Inventory</span></a>
+    <div class="sidebar-section-label">Trading</div>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="ai-bots.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <div class="sidebar-section-label">Compliance</div>
+    <a href="membership.html" class="sidebar-link"><i class="fa-solid fa-crown"></i><span class="sidebar-link-text">Membership</span></a>
+    <a href="kyc.html" class="sidebar-link"><i class="fa-solid fa-shield-check"></i><span class="sidebar-link-text">KYC Review</span></a>
+    <div class="sidebar-section-label">Communication</div>
+    <a href="messages.html" class="sidebar-link"><i class="fa-solid fa-envelope"></i><span class="sidebar-link-text">Messages</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span class="sidebar-link-text">Admin Settings</span></a>
+    <a href="login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Deposits</h1>
+        <p class="page-subtitle">Review, approve and decline user deposit requests.</p>
+      </div>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-icon si-green"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-info"><div class="stat-label">Total Deposits</div><div class="stat-val">$2,400,000</div><div class="stat-sub">All-time confirmed</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-amber"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="stat-info"><div class="stat-label">Pending Deposits</div><div class="stat-val">$86,200</div><div class="stat-sub">18 requests</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-blue"><i class="fa-solid fa-check-double"></i></div>
+        <div class="stat-info"><div class="stat-label">Completed (Month)</div><div class="stat-val">$340,500</div><div class="stat-sub">Apr 2026</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-red"><i class="fa-solid fa-circle-xmark"></i></div>
+        <div class="stat-info"><div class="stat-label">Declined</div><div class="stat-val">$12,400</div><div class="stat-sub">This month</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-arrow-down-to-bracket"></i> Deposit History</span>
+      </div>
+      <div class="panel-body p-0 pt-3 px-3">
+        <div class="table-responsive">
+          <table id="dtDeposits" class="table table-hover w-100">
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>User</th>
+                <th>Method</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Proof</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tx-id">#DP-293847</span></td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">John Doe</div><div class="tbl-user-email">johndoe@example.com</div></div></div></td>
+                <td><i class="fa-brands fa-bitcoin" style="color:#f7931a;"></i> Bitcoin</td>
+                <td style="font-weight:700;color:var(--success);">+$5,000.00</td>
+                <td>Apr 13, 2026</td>
+                <td><button class="act-btn view" title="View Proof" onclick="showToast('Proof document opened','info')"><i class="fa-solid fa-file-image"></i></button></td>
+                <td><span class="badge-warning"><i class="fa-solid fa-clock" style="font-size:8px;"></i> Pending</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewDepositModal" data-id="#DP-293847" data-user="John Doe" data-method="Bitcoin (BTC)" data-amount="$5,000.00" data-date="Apr 13, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn approve" title="Approve" onclick="quickApprove('Deposit','DP-293847')"><i class="fa-solid fa-check"></i></button>
+                    <button class="act-btn decline" title="Decline" onclick="quickDecline('Deposit','DP-293847')"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tx-id">#DP-293846</span></td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Wei+Zhang&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Wei Zhang</div><div class="tbl-user-email">wei@example.com</div></div></div></td>
+                <td><i class="fa-solid fa-building-columns" style="color:var(--text-muted);"></i> Bank Transfer</td>
+                <td style="font-weight:700;color:var(--success);">+$15,000.00</td>
+                <td>Apr 10, 2026</td>
+                <td><button class="act-btn view" title="View Proof" onclick="showToast('Proof document opened','info')"><i class="fa-solid fa-file-pdf"></i></button></td>
+                <td><span class="badge-warning"><i class="fa-solid fa-clock" style="font-size:8px;"></i> Pending</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewDepositModal" data-id="#DP-293846" data-user="Wei Zhang" data-method="Bank Transfer" data-amount="$15,000.00" data-date="Apr 10, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn approve" title="Approve" onclick="quickApprove('Deposit','DP-293846')"><i class="fa-solid fa-check"></i></button>
+                    <button class="act-btn decline" title="Decline" onclick="quickDecline('Deposit','DP-293846')"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tx-id">#DP-293845</span></td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Maria Garcia</div><div class="tbl-user-email">maria@example.com</div></div></div></td>
+                <td><i class="fa-solid fa-dollar-sign" style="color:#26a17b;"></i> USDT TRC20</td>
+                <td style="font-weight:700;color:var(--success);">+$8,500.00</td>
+                <td>Mar 22, 2026</td>
+                <td><button class="act-btn view" title="View Proof" onclick="showToast('Proof document opened','info')"><i class="fa-solid fa-file-image"></i></button></td>
+                <td><span class="badge-success"><i class="fa-solid fa-check" style="font-size:8px;"></i> Completed</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewDepositModal" data-id="#DP-293845" data-user="Maria Garcia" data-method="USDT TRC20" data-amount="$8,500.00" data-date="Mar 22, 2026"><i class="fa-solid fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tx-id">#DP-293844</span></td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Priya+Patel&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Priya Patel</div><div class="tbl-user-email">priya@example.com</div></div></div></td>
+                <td><i class="fa-brands fa-ethereum" style="color:#627eea;"></i> Ethereum</td>
+                <td style="font-weight:700;color:var(--success);">+$20,000.00</td>
+                <td>Feb 20, 2026</td>
+                <td><button class="act-btn view" title="View Proof" onclick="showToast('Proof document opened','info')"><i class="fa-solid fa-file-image"></i></button></td>
+                <td><span class="badge-success"><i class="fa-solid fa-check" style="font-size:8px;"></i> Completed</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewDepositModal" data-id="#DP-293844" data-user="Priya Patel" data-method="Ethereum (ETH)" data-amount="$20,000.00" data-date="Feb 20, 2026"><i class="fa-solid fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tx-id">#DP-293843</span></td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Emma Wilson</div><div class="tbl-user-email">emma@example.com</div></div></div></td>
+                <td><i class="fa-brands fa-bitcoin" style="color:#f7931a;"></i> Bitcoin</td>
+                <td style="font-weight:700;color:var(--danger);">+$3,200.00</td>
+                <td>Jan 15, 2026</td>
+                <td><button class="act-btn view" title="View Proof" onclick="showToast('Proof document opened','info')"><i class="fa-solid fa-file-image"></i></button></td>
+                <td><span class="badge-danger"><i class="fa-solid fa-xmark" style="font-size:8px;"></i> Declined</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewDepositModal" data-id="#DP-293843" data-user="Emma Wilson" data-method="Bitcoin (BTC)" data-amount="$3,200.00" data-date="Jan 15, 2026"><i class="fa-solid fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- REVIEW DEPOSIT MODAL -->
+<div class="modal fade" id="reviewDepositModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-arrow-down-to-bracket me-2" style="color:var(--accent);"></i>Review Deposit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">Transaction ID</label><p class="form-control" id="rd-id" style="cursor:default;font-family:monospace;"></p></div>
+          <div class="col-sm-6"><label class="form-label">User</label><p class="form-control" id="rd-user" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Method</label><p class="form-control" id="rd-method" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Amount</label><p class="form-control" id="rd-amount" style="cursor:default;font-weight:700;color:var(--success);"></p></div>
+          <div class="col-sm-6"><label class="form-label">Date</label><p class="form-control" id="rd-date" style="cursor:default;"></p></div>
+          <div class="col-12">
+            <label class="form-label">Admin Note</label>
+            <textarea class="form-control" rows="2" placeholder="Optional note for records…"></textarea>
+          </div>
+        </div>
+        <div class="kyc-doc-preview mt-3">
+          <i class="fa-solid fa-file-image" style="color:var(--text-muted);"></i>
+          Payment proof document preview<br/><small>Click to view full document</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-danger" onclick="showToast('Deposit declined.','error'); bootstrap.Modal.getInstance(document.getElementById('reviewDepositModal')).hide();">Decline</button>
+        <button type="button" class="btn btn-success" onclick="showToast('Deposit approved successfully.','success'); bootstrap.Modal.getInstance(document.getElementById('reviewDepositModal')).hide();">Approve</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

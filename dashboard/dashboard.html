@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════ TOP NAVBAR ══════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="dashboard.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+  </div>
+
+  <div class="navbar-crumb">
+    <span>Dashboard</span>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Live Prices -->
+    <div class="crypto-ticker" style="margin-right:4px;">
+      <div class="ticker-item">
+        <span class="ticker-symbol">BTC</span>
+        <span class="ticker-price" id="btcPrice">$—</span>
+        <span class="ticker-change" id="btcChange">—</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">ETH</span>
+        <span class="ticker-price" id="ethPrice">$—</span>
+        <span class="ticker-change" id="ethChange">—</span>
+      </div>
+    </div>
+
+    <!-- Account Balance -->
+    <div class="nav-balance">
+      <div class="nav-balance-icon"><i class="fa-solid fa-wallet"></i></div>
+      <span class="nav-balance-label">Balance</span>
+      <span class="nav-balance-val">$45,230.50</span>
+    </div>
+
+    <!-- Notifications -->
+    <div class="nav-icon-btn">
+      <i class="fa-regular fa-bell"></i>
+      <span class="nav-badge">3</span>
+    </div>
+
+    <!-- User Dropdown -->
+    <div class="dropdown" id="userDropdown">
+      <div class="nav-user" data-dropdown="userDropdown">
+        <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="nav-user-avatar"/>
+        <span class="nav-user-name">John Doe</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user"></i> My Profile</a>
+        <a href="profile.html#security" class="dropdown-item"><i class="fa-solid fa-lock"></i> Security</a>
+        <div class="dropdown-divider"></div>
+        <a href="../login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-role">johndoe@example.com</div>
+      <div class="sidebar-user-badges">
+        <span class="sidebar-badge sb-kyc"><i class="fa-solid fa-shield-check"></i> KYC</span>
+        <span class="sidebar-badge sb-vip"><i class="fa-solid fa-crown"></i> VIP</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="dashboard.html" class="sidebar-link active">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="sidebar-link-text">Dashboard</span>
+    </a>
+    <a href="plans.html" class="sidebar-link">
+      <i class="fa-solid fa-layer-group"></i>
+      <span class="sidebar-link-text">Investment Plans</span>
+    </a>
+    <a href="trading.html" class="sidebar-link">
+      <i class="fa-solid fa-robot"></i>
+      <span class="sidebar-link-text">AI Trading Bots</span>
+    </a>
+    <a href="inventory.html" class="sidebar-link">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span class="sidebar-link-text">Hardware Inventory</span>
+    </a>
+
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposit.html" class="sidebar-link">
+      <i class="fa-solid fa-arrow-down-to-bracket"></i>
+      <span class="sidebar-link-text">Fund Account</span>
+    </a>
+    <a href="withdrawal.html" class="sidebar-link">
+      <i class="fa-solid fa-arrow-up-from-bracket"></i>
+      <span class="sidebar-link-text">Withdrawals</span>
+    </a>
+
+    <div class="sidebar-section-label">Account</div>
+    <a href="profile.html" class="sidebar-link">
+      <i class="fa-regular fa-circle-user"></i>
+      <span class="sidebar-link-text">Profile Settings</span>
+    </a>
+    <a href="../login.html" class="sidebar-link" style="margin-top:8px;">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      <span class="sidebar-link-text">Logout</span>
+    </a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard Overview</h1>
+        <p class="page-subtitle">Welcome back, John. Here is your complete financial summary.</p>
+      </div>
+      <div class="page-header-right">
+        <span class="badge badge-success"><i class="fa-solid fa-shield-check"></i> KYC Verified</span>
+        <span class="badge badge-vip"><i class="fa-solid fa-crown"></i> Elite VIP</span>
+      </div>
+    </div>
+
+    <!-- Stats Grid — 6 cards -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">Total Balance</span>
+          <div class="stat-card-icon icon-red"><i class="fa-solid fa-wallet"></i></div>
+        </div>
+        <div class="stat-card-val">$45,230</div>
+        <div class="stat-card-sub">
+          <i class="fa-solid fa-arrow-trend-up stat-trend-up"></i>
+          <span class="stat-trend-up">+12.5%</span> vs last month
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">Total Deposits</span>
+          <div class="stat-card-icon icon-green"><i class="fa-solid fa-arrow-down-long"></i></div>
+        </div>
+        <div class="stat-card-val">$20,000</div>
+        <div class="stat-card-sub">Lifetime confirmed deposits</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">Active Investment</span>
+          <div class="stat-card-icon icon-blue"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+        <div class="stat-card-val">$15,000</div>
+        <div class="stat-card-sub">Across 3 active plans</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">Pending Withdrawal</span>
+          <div class="stat-card-icon icon-amber"><i class="fa-solid fa-clock"></i></div>
+        </div>
+        <div class="stat-card-val">$1,200</div>
+        <div class="stat-card-sub">Awaiting verification</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">Membership Level</span>
+          <div class="stat-card-icon icon-purple"><i class="fa-solid fa-crown"></i></div>
+        </div>
+        <div class="stat-card-val" style="font-size:1.2rem;">Elite VIP</div>
+        <div class="stat-card-sub">
+          <i class="fa-solid fa-circle-check" style="color:var(--success)"></i> All privileges active
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span class="stat-card-label">KYC Status</span>
+          <div class="stat-card-icon icon-green"><i class="fa-solid fa-id-card"></i></div>
+        </div>
+        <div class="stat-card-val" style="font-size:1.2rem;">Verified</div>
+        <div class="stat-card-sub">
+          <i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Full access unlocked
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Actions + Investment Summary -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:22px; margin-bottom:22px;" class="quick-action-row">
+
+      <!-- Quick Actions -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><i class="fa-solid fa-bolt"></i> Quick Actions</span>
+        </div>
+        <div class="panel-body" style="display:flex; flex-direction:column; gap:10px;">
+          <a href="deposit.html" class="btn btn-primary btn-full"><i class="fa-solid fa-arrow-down-to-bracket"></i> Fund Account</a>
+          <a href="withdrawal.html" class="btn btn-secondary btn-full"><i class="fa-solid fa-arrow-up-from-bracket"></i> Withdraw Funds</a>
+          <a href="plans.html" class="btn btn-secondary btn-full"><i class="fa-solid fa-layer-group"></i> Explore Plans</a>
+          <a href="inventory.html" class="btn btn-secondary btn-full"><i class="fa-solid fa-boxes-stacked"></i> Browse Inventory</a>
+        </div>
+      </div>
+
+      <!-- Pending Others -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><i class="fa-solid fa-hourglass-half"></i> Pending Items</span>
+        </div>
+        <div class="panel-body" style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">Pending Deposit</div>
+              <div style="font-weight:700; font-size:1rem;">$5,000.00</div>
+            </div>
+            <span class="badge badge-warning"><i class="fa-solid fa-clock"></i> Pending</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">Pending Plan (Solar)</div>
+              <div style="font-weight:700; font-size:1rem;">$2,500.00</div>
+            </div>
+            <span class="badge badge-warning"><i class="fa-solid fa-clock"></i> Pending</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">KYC Re-verification</div>
+              <div style="font-weight:700; font-size:1rem;">Not Required</div>
+            </div>
+            <span class="badge badge-success"><i class="fa-solid fa-check"></i> Clear</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-receipt"></i> Recent Transactions</span>
+        <a href="deposit.html" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tx-id">#TX-984382</span></td>
+              <td>Deposit — Bitcoin</td>
+              <td style="color:var(--success); font-weight:600;">+$5,000.00</td>
+              <td>Apr 13, 2026</td>
+              <td><span class="badge badge-warning"><i class="fa-solid fa-clock"></i> Pending</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#TX-984381</span></td>
+              <td>Plan Purchase (Pro)</td>
+              <td style="color:var(--danger); font-weight:600;">−$5,000.00</td>
+              <td>Apr 12, 2026</td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-check"></i> Completed</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#TX-984380</span></td>
+              <td>Withdrawal — BTC</td>
+              <td style="color:var(--danger); font-weight:600;">−$1,200.00</td>
+              <td>Apr 10, 2026</td>
+              <td><span class="badge badge-warning"><i class="fa-solid fa-clock"></i> Pending</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#TX-984379</span></td>
+              <td>Deposit — Bank Transfer</td>
+              <td style="color:var(--success); font-weight:600;">+$15,000.00</td>
+              <td>Feb 20, 2026</td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-check"></i> Completed</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#TX-984378</span></td>
+              <td>Inventory — Model X</td>
+              <td style="color:var(--danger); font-weight:600;">−$94,990.00</td>
+              <td>Jan 15, 2026</td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-check"></i> Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /.dashboard-wrap -->
+
+<script src="script.js"></script>
+</body>
+</html>

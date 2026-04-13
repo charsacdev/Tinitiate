@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Plans — Tesla Initiate Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <a href="index.html" class="nav-logo"><img src="../assets/images/logo.png" alt="Tesla Initiate"/><span class="nav-logo-text">Tesla Initiate</span></a>
+    <span class="admin-label">ADMIN</span>
+  </div>
+  <div class="navbar-crumb"><span>Investment Plans</span></div>
+  <div class="navbar-right">
+    <div class="nav-icon-btn"><i class="fa-regular fa-bell"></i><span class="nav-badge">5</span></div>
+    <div class="dropdown" id="adminDropdown">
+      <div class="nav-user" data-dropdown="adminDropdown">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="nav-user-avatar"/>
+        <span class="nav-user-name">Super Admin</span><i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Super Admin</div>
+      <div class="sidebar-user-role">admin@teslainitiate.com</div>
+      <div class="sidebar-user-badges"><span class="sidebar-badge sb-admin"><i class="fa-solid fa-shield-halved"></i> ADMIN</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="index.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="users.html" class="sidebar-link"><i class="fa-solid fa-users"></i><span class="sidebar-link-text">Users</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposits.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Deposits</span></a>
+    <a href="withdrawals.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Store</div>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Inventory</span></a>
+    <div class="sidebar-section-label">Trading</div>
+    <a href="plans.html" class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="ai-bots.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <div class="sidebar-section-label">Compliance</div>
+    <a href="membership.html" class="sidebar-link"><i class="fa-solid fa-crown"></i><span class="sidebar-link-text">Membership</span></a>
+    <a href="kyc.html" class="sidebar-link"><i class="fa-solid fa-shield-check"></i><span class="sidebar-link-text">KYC Review</span></a>
+    <div class="sidebar-section-label">Communication</div>
+    <a href="messages.html" class="sidebar-link"><i class="fa-solid fa-envelope"></i><span class="sidebar-link-text">Messages</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span class="sidebar-link-text">Admin Settings</span></a>
+    <a href="login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Investment Plans</h1>
+        <p class="page-subtitle">Create and manage investment plans shown to users.</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn-adm btn-adm-primary" data-bs-toggle="modal" data-bs-target="#addPlanModal">
+          <i class="fa-solid fa-plus"></i> Add Plan
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-layer-group"></i> All Plans</span>
+      </div>
+      <div class="panel-body p-0 pt-3 px-3">
+        <div class="table-responsive">
+          <table id="dtPlans" class="table table-hover w-100">
+            <thead>
+              <tr>
+                <th>Plan Name</th>
+                <th>Description</th>
+                <th>Min. Amount</th>
+                <th>Max. Amount</th>
+                <th>ROI %</th>
+                <th>Duration</th>
+                <th>Active Investors</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;">Starter</td>
+                <td style="color:var(--text-muted);font-size:0.78rem;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Entry-level plan for new investors</td>
+                <td>$100</td><td>$4,999</td>
+                <td style="font-weight:700;color:var(--success);">8%</td>
+                <td>30 days</td><td>284</td>
+                <td><span class="badge-success">Active</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn edit" title="Edit" data-bs-toggle="modal" data-bs-target="#editPlanModal" data-id="1" data-name="Starter" data-min="100" data-max="4999" data-roi="8" data-duration="30" data-status="active" data-desc="Entry-level plan for new investors"><i class="fa-solid fa-pen"></i></button>
+                    <button class="act-btn del" title="Delete" onclick="if(confirmDelete('Starter Plan')) showToast('Plan deleted','error')"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">Growth</td>
+                <td style="color:var(--text-muted);font-size:0.78rem;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Moderate returns with balanced risk</td>
+                <td>$5,000</td><td>$19,999</td>
+                <td style="font-weight:700;color:var(--success);">14%</td>
+                <td>60 days</td><td>196</td>
+                <td><span class="badge-success">Active</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn edit" title="Edit" data-bs-toggle="modal" data-bs-target="#editPlanModal" data-id="2" data-name="Growth" data-min="5000" data-max="19999" data-roi="14" data-duration="60" data-status="active" data-desc="Moderate returns with balanced risk"><i class="fa-solid fa-pen"></i></button>
+                    <button class="act-btn del" title="Delete" onclick="if(confirmDelete('Growth Plan')) showToast('Plan deleted','error')"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="plan-featured-row">
+                <td style="font-weight:700;color:var(--accent);">Pro <span class="badge-accent ms-1" style="font-size:0.65rem;">Featured</span></td>
+                <td style="color:var(--text-muted);font-size:0.78rem;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Most popular — premium returns</td>
+                <td>$20,000</td><td>$99,999</td>
+                <td style="font-weight:700;color:var(--success);">22%</td>
+                <td>90 days</td><td>143</td>
+                <td><span class="badge-success">Active</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn edit" title="Edit" data-bs-toggle="modal" data-bs-target="#editPlanModal" data-id="3" data-name="Pro" data-min="20000" data-max="99999" data-roi="22" data-duration="90" data-status="active" data-desc="Most popular — premium returns"><i class="fa-solid fa-pen"></i></button>
+                    <button class="act-btn del" title="Delete" onclick="if(confirmDelete('Pro Plan')) showToast('Plan deleted','error')"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">Elite</td>
+                <td style="color:var(--text-muted);font-size:0.78rem;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Maximum returns for high-capital investors</td>
+                <td>$100,000</td><td>Unlimited</td>
+                <td style="font-weight:700;color:var(--success);">30%</td>
+                <td>180 days</td><td>47</td>
+                <td><span class="badge-success">Active</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn edit" title="Edit" data-bs-toggle="modal" data-bs-target="#editPlanModal" data-id="4" data-name="Elite" data-min="100000" data-max="0" data-roi="30" data-duration="180" data-status="active" data-desc="Maximum returns for high-capital investors"><i class="fa-solid fa-pen"></i></button>
+                    <button class="act-btn del" title="Delete" onclick="if(confirmDelete('Elite Plan')) showToast('Plan deleted','error')"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD PLAN MODAL -->
+<div class="modal fade" id="addPlanModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-plus me-2" style="color:var(--accent);"></i>Add Investment Plan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="adm-form">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Plan Name <span style="color:var(--danger);">*</span></label>
+              <input type="text" class="form-control" placeholder="e.g. Premium" required/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">ROI Percentage (%) <span style="color:var(--danger);">*</span></label>
+              <div class="input-group">
+                <input type="number" class="form-control" placeholder="e.g. 18" min="0.01" step="0.01" required/>
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Minimum Investment (USD) <span style="color:var(--danger);">*</span></label>
+              <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" placeholder="e.g. 500" min="1" required/></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Maximum Investment (USD)</label>
+              <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" placeholder="Leave blank for unlimited"/></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Duration (Days) <span style="color:var(--danger);">*</span></label>
+              <input type="number" class="form-control" placeholder="e.g. 60" min="1" required/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Status</label>
+              <select class="form-select">
+                <option value="active">Active (Visible to Users)</option>
+                <option value="inactive">Inactive (Hidden)</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Plan Description</label>
+              <textarea class="form-control" rows="3" placeholder="Brief description of this investment plan…"></textarea>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="planFeatured"/>
+                <label class="form-check-label" for="planFeatured" style="color:var(--text-sub);font-size:0.83rem;">Mark as Featured Plan</label>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check me-1"></i> Save Plan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PLAN MODAL -->
+<div class="modal fade" id="editPlanModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-pen me-2" style="color:var(--warning);"></i>Edit Investment Plan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="adm-form">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Plan Name</label>
+              <input type="text" class="form-control" id="ep-name"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">ROI Percentage (%)</label>
+              <div class="input-group">
+                <input type="number" class="form-control" id="ep-roi" step="0.01"/>
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Minimum Investment (USD)</label>
+              <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="ep-min"/></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Maximum Investment (USD)</label>
+              <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="ep-max"/></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Duration (Days)</label>
+              <input type="number" class="form-control" id="ep-duration"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="ep-status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" id="ep-desc"></textarea>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

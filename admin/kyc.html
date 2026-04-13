@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KYC Review — Tesla Initiate Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <a href="index.html" class="nav-logo"><img src="../assets/images/logo.png" alt="Tesla Initiate"/><span class="nav-logo-text">Tesla Initiate</span></a>
+    <span class="admin-label">ADMIN</span>
+  </div>
+  <div class="navbar-crumb"><span>KYC Review</span></div>
+  <div class="navbar-right">
+    <div class="nav-icon-btn"><i class="fa-regular fa-bell"></i><span class="nav-badge">5</span></div>
+    <div class="dropdown" id="adminDropdown">
+      <div class="nav-user" data-dropdown="adminDropdown">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="nav-user-avatar"/>
+        <span class="nav-user-name">Super Admin</span><i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Super Admin</div>
+      <div class="sidebar-user-role">admin@teslainitiate.com</div>
+      <div class="sidebar-user-badges"><span class="sidebar-badge sb-admin"><i class="fa-solid fa-shield-halved"></i> ADMIN</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="index.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="users.html" class="sidebar-link"><i class="fa-solid fa-users"></i><span class="sidebar-link-text">Users</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposits.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Deposits</span></a>
+    <a href="withdrawals.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Store</div>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Inventory</span></a>
+    <div class="sidebar-section-label">Trading</div>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="ai-bots.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <div class="sidebar-section-label">Compliance</div>
+    <a href="membership.html" class="sidebar-link"><i class="fa-solid fa-crown"></i><span class="sidebar-link-text">Membership</span></a>
+    <a href="kyc.html" class="sidebar-link active"><i class="fa-solid fa-shield-check"></i><span class="sidebar-link-text">KYC Review</span></a>
+    <div class="sidebar-section-label">Communication</div>
+    <a href="messages.html" class="sidebar-link"><i class="fa-solid fa-envelope"></i><span class="sidebar-link-text">Messages</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span class="sidebar-link-text">Admin Settings</span></a>
+    <a href="login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">KYC Review</h1>
+        <p class="page-subtitle">Review and verify user identity documents.</p>
+      </div>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-icon si-amber"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-info"><div class="stat-label">Pending Review</div><div class="stat-val">7</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-green"><i class="fa-solid fa-shield-check"></i></div>
+        <div class="stat-info"><div class="stat-label">Verified Users</div><div class="stat-val">942</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-red"><i class="fa-solid fa-shield-xmark"></i></div>
+        <div class="stat-info"><div class="stat-label">Rejected</div><div class="stat-val">28</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-shield-check"></i> KYC Submissions</span>
+      </div>
+      <div class="panel-body p-0 pt-3 px-3">
+        <div class="table-responsive">
+          <table id="dtKyc" class="table table-hover w-100">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Document Type</th>
+                <th>Document ID / Ref</th>
+                <th>Country</th>
+                <th>Submitted</th>
+                <th>Documents</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Emma Wilson</div><div class="tbl-user-email">emma@example.com</div></div></div></td>
+                <td>National ID</td>
+                <td><span class="tx-id">US-ID-2289-4421</span></td>
+                <td>🇺🇸 United States</td>
+                <td>Apr 13, 2026</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="act-btn view" title="Front" onclick="showToast('Document opened','info')"><i class="fa-solid fa-id-card"></i></button>
+                    <button class="act-btn view" title="Selfie" onclick="showToast('Selfie opened','info')"><i class="fa-solid fa-camera"></i></button>
+                  </div>
+                </td>
+                <td><span class="badge-warning">Pending</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewKycModal" data-name="Emma Wilson" data-email="emma@example.com" data-doctype="National ID" data-date="Apr 13, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn approve" title="Approve" onclick="quickApprove('KYC','Emma Wilson')"><i class="fa-solid fa-check"></i></button>
+                    <button class="act-btn decline" title="Decline" onclick="quickDecline('KYC','Emma Wilson')"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Carlos+Rivera&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Carlos Rivera</div><div class="tbl-user-email">carlos@example.com</div></div></div></td>
+                <td>Passport</td>
+                <td><span class="tx-id">MX-PP-8812-7643</span></td>
+                <td>🇲🇽 Mexico</td>
+                <td>Apr 11, 2026</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="act-btn view" title="Front" onclick="showToast('Document opened','info')"><i class="fa-solid fa-passport"></i></button>
+                    <button class="act-btn view" title="Selfie" onclick="showToast('Selfie opened','info')"><i class="fa-solid fa-camera"></i></button>
+                  </div>
+                </td>
+                <td><span class="badge-warning">Pending</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewKycModal" data-name="Carlos Rivera" data-email="carlos@example.com" data-doctype="Passport" data-date="Apr 11, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn approve" title="Approve" onclick="quickApprove('KYC','Carlos Rivera')"><i class="fa-solid fa-check"></i></button>
+                    <button class="act-btn decline" title="Decline" onclick="quickDecline('KYC','Carlos Rivera')"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">John Doe</div><div class="tbl-user-email">johndoe@example.com</div></div></div></td>
+                <td>Driver's License</td>
+                <td><span class="tx-id">US-DL-5523-1198</span></td>
+                <td>🇺🇸 United States</td>
+                <td>Jan 9, 2026</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="act-btn view" title="Front" onclick="showToast('Document opened','info')"><i class="fa-solid fa-id-card"></i></button>
+                    <button class="act-btn view" title="Selfie" onclick="showToast('Selfie opened','info')"><i class="fa-solid fa-camera"></i></button>
+                  </div>
+                </td>
+                <td><span class="badge-success">Verified</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewKycModal" data-name="John Doe" data-email="johndoe@example.com" data-doctype="Driver's License" data-date="Jan 9, 2026"><i class="fa-solid fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Wei+Zhang&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Wei Zhang</div><div class="tbl-user-email">wei@example.com</div></div></div></td>
+                <td>Passport</td>
+                <td><span class="tx-id">CN-PP-4491-8833</span></td>
+                <td>🇨🇳 China</td>
+                <td>Dec 14, 2025</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="act-btn view" title="Front" onclick="showToast('Document opened','info')"><i class="fa-solid fa-passport"></i></button>
+                    <button class="act-btn view" title="Selfie" onclick="showToast('Selfie opened','info')"><i class="fa-solid fa-camera"></i></button>
+                  </div>
+                </td>
+                <td><span class="badge-success">Verified</span></td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="Review" data-bs-toggle="modal" data-bs-target="#reviewKycModal" data-name="Wei Zhang" data-email="wei@example.com" data-doctype="Passport" data-date="Dec 14, 2025"><i class="fa-solid fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- REVIEW KYC MODAL -->
+<div class="modal fade" id="reviewKycModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-shield-check me-2" style="color:var(--accent);"></i>KYC Document Review</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6"><label class="form-label">Full Name</label><p class="form-control" id="rk-name" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Email</label><p class="form-control" id="rk-email" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Document Type</label><p class="form-control" id="rk-doctype" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Date Submitted</label><p class="form-control" id="rk-date" style="cursor:default;"></p></div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label class="form-label">Identity Document (Front)</label>
+            <div class="kyc-doc-preview"><i class="fa-solid fa-id-card"></i>Front of Document<br/><small>Click to view full image</small></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Selfie with Document</label>
+            <div class="kyc-doc-preview"><i class="fa-solid fa-camera-retro"></i>Selfie Verification<br/><small>Click to view full image</small></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Verification Checklist</label>
+          <div style="background:var(--bg-hover);border:1px solid var(--border-light);border-radius:var(--radius);padding:14px;">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="kc1"/><label class="form-check-label" for="kc1" style="font-size:0.83rem;color:var(--text-sub);">Document is valid and not expired</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="kc2"/><label class="form-check-label" for="kc2" style="font-size:0.83rem;color:var(--text-sub);">Name matches account registration</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="kc3"/><label class="form-check-label" for="kc3" style="font-size:0.83rem;color:var(--text-sub);">Document is clearly readable and unmodified</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="kc4"/><label class="form-check-label" for="kc4" style="font-size:0.83rem;color:var(--text-sub);">Selfie matches document photo</label></div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Rejection Reason (if declining)</label>
+          <select class="form-select mb-2">
+            <option value="">— Select reason —</option>
+            <option>Document image is blurry / unreadable</option>
+            <option>Document is expired</option>
+            <option>Name mismatch with account</option>
+            <option>Suspected tampering / fraudulent document</option>
+            <option>Selfie does not match document</option>
+            <option>Wrong document type submitted</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-danger" onclick="showToast('KYC rejected. User notified.','error'); bootstrap.Modal.getInstance(document.getElementById('reviewKycModal')).hide();">Reject KYC</button>
+        <button type="button" class="btn btn-success" onclick="showToast('KYC verified successfully!','success'); bootstrap.Modal.getInstance(document.getElementById('reviewKycModal')).hide();">Verify &amp; Approve</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

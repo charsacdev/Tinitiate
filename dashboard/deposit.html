@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fund Account — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════ TOP NAVBAR ══════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="dashboard.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+  </div>
+  <div class="navbar-crumb"><span>Fund Account</span></div>
+  <div class="navbar-right">
+    <div class="crypto-ticker" style="margin-right:4px;">
+      <div class="ticker-item">
+        <span class="ticker-symbol">BTC</span>
+        <span class="ticker-price" id="btcPrice">$—</span>
+        <span class="ticker-change" id="btcChange">—</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">ETH</span>
+        <span class="ticker-price" id="ethPrice">$—</span>
+        <span class="ticker-change" id="ethChange">—</span>
+      </div>
+    </div>
+    <div class="nav-balance">
+      <div class="nav-balance-icon"><i class="fa-solid fa-wallet"></i></div>
+      <span class="nav-balance-label">Balance</span>
+      <span class="nav-balance-val">$45,230.50</span>
+    </div>
+    <div class="nav-icon-btn">
+      <i class="fa-regular fa-bell"></i>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="dropdown" id="userDropdown">
+      <div class="nav-user" data-dropdown="userDropdown">
+        <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="nav-user-avatar"/>
+        <span class="nav-user-name">John Doe</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user"></i> My Profile</a>
+        <div class="dropdown-divider"></div>
+        <a href="../login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-role">johndoe@example.com</div>
+      <div class="sidebar-user-badges">
+        <span class="sidebar-badge sb-kyc"><i class="fa-solid fa-shield-check"></i> KYC</span>
+        <span class="sidebar-badge sb-vip"><i class="fa-solid fa-crown"></i> VIP</span>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="trading.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Hardware Inventory</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposit.html" class="sidebar-link active"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Fund Account</span></a>
+    <a href="withdrawal.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-circle-user"></i><span class="sidebar-link-text">Profile Settings</span></a>
+    <a href="../login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Fund Account</h1>
+        <p class="page-subtitle">Add funds to your wallet to invest in plans, purchase hardware, or access premium features.</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-primary" data-modal="depositModal">
+          <i class="fa-solid fa-plus"></i> New Deposit
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="quick-cards" style="margin-bottom:28px;">
+      <div class="quick-card">
+        <div class="quick-card-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Confirmed Deposits</div>
+          <div class="quick-card-val">$20,000.00</div>
+        </div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-card-icon icon-amber"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="quick-card-info">
+          <div class="quick-card-label">Pending Deposits</div>
+          <div class="quick-card-val">$5,000.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deposit Methods Info -->
+    <div class="panel" style="margin-bottom:22px;">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-credit-card"></i> Accepted Payment Methods</span>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:14px;">
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <i class="fa-brands fa-bitcoin" style="font-size:1.8rem; color:#f7931a; margin-bottom:8px; display:block;"></i>
+          <div style="font-size:0.82rem; font-weight:600;">Bitcoin (BTC)</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">Instant confirmation</div>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <i class="fa-brands fa-ethereum" style="font-size:1.8rem; color:#627eea; margin-bottom:8px; display:block;"></i>
+          <div style="font-size:0.82rem; font-weight:600;">Ethereum (ETH)</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">~15 min confirmation</div>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <i class="fa-solid fa-dollar-sign" style="font-size:1.8rem; color:#26a17b; margin-bottom:8px; display:block;"></i>
+          <div style="font-size:0.82rem; font-weight:600;">USDT (TRC20)</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">Fast & low fees</div>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <i class="fa-solid fa-coins" style="font-size:1.8rem; color:#f0b90b; margin-bottom:8px; display:block;"></i>
+          <div style="font-size:0.82rem; font-weight:600;">BNB (BEP20)</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">Low gas fees</div>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <i class="fa-solid fa-building-columns" style="font-size:1.8rem; color:var(--text-muted); margin-bottom:8px; display:block;"></i>
+          <div style="font-size:0.82rem; font-weight:600;">Bank Transfer</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">1–3 business days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deposit History -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Deposit History</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tx-id">#DP-293847</span></td>
+              <td><i class="fa-brands fa-bitcoin" style="color:#f7931a;"></i> Bitcoin (BTC)</td>
+              <td style="font-weight:600; color:var(--success);">+$5,000.00</td>
+              <td>Apr 13, 2026</td>
+              <td><span class="badge badge-warning"><i class="fa-solid fa-clock"></i> Pending</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#DP-293846</span></td>
+              <td><i class="fa-solid fa-building-columns" style="color:var(--text-muted);"></i> Bank Transfer</td>
+              <td style="font-weight:600; color:var(--success);">+$15,000.00</td>
+              <td>Feb 20, 2026</td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-check"></i> Completed</span></td>
+            </tr>
+            <tr>
+              <td><span class="tx-id">#DP-293845</span></td>
+              <td><i class="fa-solid fa-dollar-sign" style="color:#26a17b;"></i> USDT TRC20</td>
+              <td style="font-weight:600; color:var(--success);">+$5,000.00</td>
+              <td>Jan 15, 2026</td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-check"></i> Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /.dashboard-wrap -->
+
+<!-- ══════════════════════ DEPOSIT MODAL ══════════════════════ -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-arrow-down-to-bracket" style="color:var(--accent); margin-right:8px;"></i>Initiate Deposit</h3>
+      <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <form class="ajax-form">
+        <div class="form-group">
+          <label class="form-label">Select Payment Method</label>
+          <select class="form-control" id="depositMethod" required>
+            <option value="">— Choose a method —</option>
+            <option value="btc">Bitcoin (BTC)</option>
+            <option value="eth">Ethereum (ETH)</option>
+            <option value="usdt">USDT (TRC20)</option>
+            <option value="bnb">BNB (BEP20)</option>
+            <option value="bank">Bank Transfer</option>
+          </select>
+        </div>
+
+        <!-- Address box — shown after method selection -->
+        <div id="addressWrap" style="display:none; margin-bottom:18px;">
+          <label class="form-label">Send Payment To</label>
+          <div class="address-box" style="position:relative;">
+            <span id="addressContent"></span>
+            <button type="button" class="address-copy-btn" data-copy="addressContent">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="form-hint">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);"></i>
+            Send only the selected asset to this address. Double-check before sending.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Amount (USD)</label>
+          <input type="number" class="form-control" placeholder="e.g. 500" min="100" required/>
+          <div class="form-hint">Minimum deposit: $100</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Payment Proof</label>
+          <div class="upload-zone" style="position:relative;">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>Drag & drop or <span>click to browse</span></p>
+            <p style="font-size:0.75rem; margin-top:4px;">PNG, JPG, PDF — max 5 MB</p>
+            <input type="file" accept="image/*,.pdf" required/>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Your deposit will be confirmed after blockchain/bank verification — typically within 30 minutes to 3 business days depending on the method.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fa-solid fa-paper-plane"></i> Submit Deposit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

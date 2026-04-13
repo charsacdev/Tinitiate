@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Settings — Tesla Initiate Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <a href="index.html" class="nav-logo"><img src="../assets/images/logo.png" alt="Tesla Initiate"/><span class="nav-logo-text">Tesla Initiate</span></a>
+    <span class="admin-label">ADMIN</span>
+  </div>
+  <div class="navbar-crumb"><span>Admin Settings</span></div>
+  <div class="navbar-right">
+    <div class="nav-icon-btn"><i class="fa-regular fa-bell"></i><span class="nav-badge">5</span></div>
+    <div class="dropdown" id="adminDropdown">
+      <div class="nav-user" data-dropdown="adminDropdown">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="nav-user-avatar"/>
+        <span class="nav-user-name">Super Admin</span><i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Super Admin</div>
+      <div class="sidebar-user-role">admin@teslainitiate.com</div>
+      <div class="sidebar-user-badges"><span class="sidebar-badge sb-admin"><i class="fa-solid fa-shield-halved"></i> ADMIN</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="index.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="users.html" class="sidebar-link"><i class="fa-solid fa-users"></i><span class="sidebar-link-text">Users</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposits.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Deposits</span></a>
+    <a href="withdrawals.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Store</div>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Inventory</span></a>
+    <div class="sidebar-section-label">Trading</div>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="ai-bots.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <div class="sidebar-section-label">Compliance</div>
+    <a href="membership.html" class="sidebar-link"><i class="fa-solid fa-crown"></i><span class="sidebar-link-text">Membership</span></a>
+    <a href="kyc.html" class="sidebar-link"><i class="fa-solid fa-shield-check"></i><span class="sidebar-link-text">KYC Review</span></a>
+    <div class="sidebar-section-label">Communication</div>
+    <a href="messages.html" class="sidebar-link"><i class="fa-solid fa-envelope"></i><span class="sidebar-link-text">Messages</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="settings.html" class="sidebar-link active"><i class="fa-solid fa-gear"></i><span class="sidebar-link-text">Admin Settings</span></a>
+    <a href="login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Admin Settings</h1>
+        <p class="page-subtitle">Manage your profile, security, and platform configuration.</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="settings-tabs">
+      <button class="settings-tab-btn active" data-section="sec-profile"><i class="fa-regular fa-circle-user"></i> Profile</button>
+      <button class="settings-tab-btn" data-section="sec-password"><i class="fa-solid fa-lock"></i> Password</button>
+      <button class="settings-tab-btn" data-section="sec-payment"><i class="fa-solid fa-credit-card"></i> Payment Config</button>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="settings-section active" id="sec-profile">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title"><i class="fa-regular fa-circle-user"></i> Admin Profile</span></div>
+        <div class="panel-body">
+          <form class="adm-form">
+            <div class="d-flex align-items-center gap-4 mb-4">
+              <div class="avatar-upload-wrap">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true&size=80" alt="Admin"/>
+                <label class="avatar-upload-btn" for="avatarInput" title="Change Photo"><i class="fa-solid fa-camera"></i></label>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none;"/>
+              </div>
+              <div>
+                <div style="font-size:1rem;font-weight:700;">Super Admin</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">admin@teslainitiate.com</div>
+                <div style="font-size:0.72rem;color:var(--accent);margin-top:4px;">Administrator Account</div>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" value="Super"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" value="Admin"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" value="admin@teslainitiate.com"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+1 000 000 0000"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Timezone</label>
+                <select class="form-select">
+                  <option>UTC (Coordinated Universal Time)</option>
+                  <option selected>EST (Eastern Standard Time)</option>
+                  <option>PST (Pacific Standard Time)</option>
+                  <option>GMT (Greenwich Mean Time)</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Language</label>
+                <select class="form-select">
+                  <option selected>English</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                </select>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i>Save Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Section -->
+    <div class="settings-section" id="sec-password">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-lock"></i> Change Password</span></div>
+        <div class="panel-body">
+          <form class="adm-form">
+            <div class="row g-3" style="max-width:500px;">
+              <div class="col-12">
+                <label class="form-label">Current Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control pw-field" placeholder="Enter current password"/>
+                  <button type="button" class="input-group-text pw-toggle" style="cursor:pointer;"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">New Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control pw-field" placeholder="Minimum 8 characters"/>
+                  <button type="button" class="input-group-text pw-toggle" style="cursor:pointer;"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Confirm New Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control pw-field" placeholder="Repeat new password"/>
+                  <button type="button" class="input-group-text pw-toggle" style="cursor:pointer;"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="alert-adm alert-adm-info mt-3" style="max-width:500px;">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Password must be at least 8 characters and include numbers and symbols.</span>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-shield-check me-2"></i>Update Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Config Section -->
+    <div class="settings-section" id="sec-payment">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-credit-card"></i> Payment Configuration</span></div>
+        <div class="panel-body">
+          <!-- Add Payment Method Form -->
+          <div class="form-section">
+            <div class="form-section-title">Add Payment Method</div>
+            <form class="adm-form" id="addPaymentForm">
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <label class="form-label">Asset Name <span style="color:var(--danger);">*</span></label>
+                  <input type="text" class="form-control" id="pmAssetName" placeholder="e.g. Bitcoin (BTC), USDT TRC20" required/>
+                </div>
+                <div class="col-sm-3">
+                  <label class="form-label">Network / Type <span style="color:var(--danger);">*</span></label>
+                  <select class="form-select" id="pmNetwork" required>
+                    <option value="">— Select —</option>
+                    <option value="Bitcoin">Bitcoin</option>
+                    <option value="Ethereum ERC20">Ethereum ERC20</option>
+                    <option value="TRC20">TRC20</option>
+                    <option value="BEP20">BEP20</option>
+                    <option value="Solana">Solana</option>
+                    <option value="Polygon">Polygon</option>
+                    <option value="Bank Wire">Bank Wire</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-sm-4 d-flex align-items-end">
+                  <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-plus me-2"></i>Add Method</button>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Wallet Address / Account Details <span style="color:var(--danger);">*</span></label>
+                  <textarea class="form-control" id="pmAddress" rows="2" placeholder="Paste wallet address or account details here…" required style="font-family:monospace;font-size:0.82rem;"></textarea>
+                </div>
+              </div>
+            </form>
+          </div>
+          <!-- Saved Payment Methods Table -->
+          <div class="form-section">
+            <div class="form-section-title">Saved Payment Methods</div>
+            <div class="table-responsive">
+              <table id="dtPayments" class="table table-hover w-100">
+                <thead>
+                  <tr>
+                    <th>Asset Name</th>
+                    <th>Network / Type</th>
+                    <th>Address / Details</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pmTableBody">
+                  <tr>
+                    <td><strong>Bitcoin (BTC)</strong></td>
+                    <td><span class="badge-muted">Bitcoin</span></td>
+                    <td><span class="tx-id" style="font-size:0.75rem;">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</span></td>
+                    <td>
+                      <div class="act-btns">
+                        <button class="act-btn edit" title="Edit" onclick="editPayment(this)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="act-btn del" title="Delete" onclick="deletePayment(this)"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ethereum (ETH)</strong></td>
+                    <td><span class="badge-muted">Ethereum ERC20</span></td>
+                    <td><span class="tx-id" style="font-size:0.75rem;">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</span></td>
+                    <td>
+                      <div class="act-btns">
+                        <button class="act-btn edit" title="Edit" onclick="editPayment(this)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="act-btn del" title="Delete" onclick="deletePayment(this)"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>USDT TRC20</strong></td>
+                    <td><span class="badge-muted">TRC20</span></td>
+                    <td><span class="tx-id" style="font-size:0.75rem;">TRez8wLmkS1Bv9GNRjGBFbBCdVnAtT47cz</span></td>
+                    <td>
+                      <div class="act-btns">
+                        <button class="act-btn edit" title="Edit" onclick="editPayment(this)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="act-btn del" title="Delete" onclick="deletePayment(this)"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>BNB (BEP20)</strong></td>
+                    <td><span class="badge-muted">BEP20</span></td>
+                    <td><span class="tx-id" style="font-size:0.75rem;">bnb1grpf0955h0ykzq3ar5nmum7y6gdfl6lxfn46h2</span></td>
+                    <td>
+                      <div class="act-btns">
+                        <button class="act-btn edit" title="Edit" onclick="editPayment(this)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="act-btn del" title="Delete" onclick="deletePayment(this)"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

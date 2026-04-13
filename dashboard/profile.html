@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Settings — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════ TOP NAVBAR ══════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="dashboard.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+  </div>
+  <div class="navbar-crumb"><span>Profile Settings</span></div>
+  <div class="navbar-right">
+    <div class="crypto-ticker" style="margin-right:4px;">
+      <div class="ticker-item">
+        <span class="ticker-symbol">BTC</span>
+        <span class="ticker-price" id="btcPrice">$—</span>
+        <span class="ticker-change" id="btcChange">—</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">ETH</span>
+        <span class="ticker-price" id="ethPrice">$—</span>
+        <span class="ticker-change" id="ethChange">—</span>
+      </div>
+    </div>
+    <div class="nav-balance">
+      <div class="nav-balance-icon"><i class="fa-solid fa-wallet"></i></div>
+      <span class="nav-balance-label">Balance</span>
+      <span class="nav-balance-val">$45,230.50</span>
+    </div>
+    <div class="nav-icon-btn">
+      <i class="fa-regular fa-bell"></i>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="dropdown" id="userDropdown">
+      <div class="nav-user" data-dropdown="userDropdown">
+        <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="nav-user-avatar"/>
+        <span class="nav-user-name">John Doe</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user"></i> My Profile</a>
+        <div class="dropdown-divider"></div>
+        <a href="../login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true" alt="User" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-role">johndoe@example.com</div>
+      <div class="sidebar-user-badges">
+        <span class="sidebar-badge sb-kyc"><i class="fa-solid fa-shield-check"></i> KYC</span>
+        <span class="sidebar-badge sb-vip"><i class="fa-solid fa-crown"></i> VIP</span>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="trading.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Hardware Inventory</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposit.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Fund Account</span></a>
+    <a href="withdrawal.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="profile.html" class="sidebar-link active"><i class="fa-regular fa-circle-user"></i><span class="sidebar-link-text">Profile Settings</span></a>
+    <a href="../login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Profile Settings</h1>
+        <p class="page-subtitle">Manage your personal information, security, verification, and membership.</p>
+      </div>
+    </div>
+
+    <div class="profile-layout">
+
+      <!-- Left Tab Nav -->
+      <div>
+        <div class="profile-sidebar-nav">
+          <button class="profile-tab-btn active" data-section="secPersonal">
+            <i class="fa-regular fa-user"></i> Personal Info
+          </button>
+          <button class="profile-tab-btn" data-section="secPassword">
+            <i class="fa-solid fa-lock"></i> Password
+          </button>
+          <button class="profile-tab-btn" data-section="secKyc">
+            <i class="fa-solid fa-id-card"></i> KYC Verification
+          </button>
+          <button class="profile-tab-btn" data-section="secVip">
+            <i class="fa-solid fa-crown"></i> VIP Membership
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div>
+
+        <!-- ── Personal Info ── -->
+        <div class="profile-section panel active" id="secPersonal">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-regular fa-user"></i> Personal Information</span>
+          </div>
+          <div class="panel-body">
+            <p class="profile-section-sub">Keep your account details current. Your email cannot be changed once registered.</p>
+
+            <!-- Avatar section -->
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+              <img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true&size=80"
+                   alt="Avatar"
+                   style="width:72px; height:72px; border-radius:50%; border:2px solid var(--border-light);"/>
+              <div>
+                <div style="font-size:0.875rem; font-weight:600; margin-bottom:4px;">John Doe</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">Member since Jan 2026</div>
+              </div>
+            </div>
+
+            <form class="ajax-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="form-control" value="John" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-control" value="Doe" required/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" value="johndoe@example.com" readonly/>
+                <div class="form-hint">Email address cannot be changed. Contact support if needed.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" value="+1 234 567 8900"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Country of Residence</label>
+                <select class="form-control">
+                  <option selected>United States</option>
+                  <option>United Kingdom</option>
+                  <option>Canada</option>
+                  <option>Australia</option>
+                  <option>Germany</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Withdrawal Wallet Address</label>
+                <input type="text" class="form-control" value="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" placeholder="Your BTC/ETH/USDT wallet address"/>
+                <div class="form-hint">This address is used as the default destination for withdrawal requests.</div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ── Password ── -->
+        <div class="profile-section panel" id="secPassword">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-lock"></i> Security Settings</span>
+          </div>
+          <div class="panel-body">
+            <p class="profile-section-sub">Update your password regularly to keep your account secure. Use a strong, unique password.</p>
+            <form class="ajax-form">
+              <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input type="password" class="form-control" placeholder="Enter your current password" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-control" placeholder="At least 8 characters, mix of letters & numbers" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" placeholder="Repeat new password" required/>
+              </div>
+              <div class="alert alert-info" style="margin-bottom:18px;">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>After changing your password, you will be signed out of all other sessions for security.</span>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-shield-halved"></i> Update Password
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ── KYC ── -->
+        <div class="profile-section panel" id="secKyc">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-id-card"></i> Identity Verification (KYC)</span>
+            <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Verified</span>
+          </div>
+          <div class="panel-body">
+
+            <div class="kyc-banner verified">
+              <i class="fa-solid fa-shield-check kyc-banner-icon"></i>
+              <div class="kyc-banner-text">
+                <h4>Identity Verified</h4>
+                <p>Your account is fully verified. You have unlimited deposit, withdrawal, and investment access.</p>
+              </div>
+            </div>
+
+            <p class="profile-section-sub">Your documents have been reviewed and approved. No further action is required at this time.</p>
+
+            <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:22px;">
+              <div style="font-size:0.82rem; font-weight:600; margin-bottom:12px; color:var(--text-sub);">Submitted Documents</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+                    <i class="fa-solid fa-passport" style="color:var(--text-muted); width:14px;"></i>
+                    International Passport — Front
+                  </div>
+                  <span class="badge badge-success"><i class="fa-solid fa-check"></i> Approved</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+                    <i class="fa-solid fa-passport" style="color:var(--text-muted); width:14px;"></i>
+                    International Passport — Back
+                  </div>
+                  <span class="badge badge-success"><i class="fa-solid fa-check"></i> Approved</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+                    <i class="fa-solid fa-user-check" style="color:var(--text-muted); width:14px;"></i>
+                    Selfie with ID
+                  </div>
+                  <span class="badge badge-success"><i class="fa-solid fa-check"></i> Approved</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Re-submission form (for unverified/pending users — shown as disabled example) -->
+            <div style="opacity:0.45; pointer-events:none;">
+              <div class="form-section-title" style="margin-bottom:14px;">Re-submit Documents (if requested)</div>
+              <div class="form-group">
+                <label class="form-label">Document Type</label>
+                <select class="form-control" disabled>
+                  <option>International Passport</option>
+                  <option>National ID Card</option>
+                  <option>Driver's License</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Document Front</label>
+                <div class="upload-zone" style="position:relative;">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <p>Drag & drop or <span>click to browse</span></p>
+                  <input type="file" disabled/>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" disabled>
+                <i class="fa-solid fa-paper-plane"></i> Submit Documents
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── VIP Membership ── -->
+        <div class="profile-section panel" id="secVip">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-crown"></i> VIP Membership</span>
+            <span class="badge badge-vip"><i class="fa-solid fa-crown"></i> Elite VIP — Active</span>
+          </div>
+          <div class="panel-body">
+            <p class="profile-section-sub">Your VIP membership grants you exclusive access to premium plans, priority support, and zero-fee withdrawals.</p>
+
+            <!-- Current benefits -->
+            <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:22px;">
+              <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); margin-bottom:12px;">
+                <i class="fa-solid fa-star"></i> Your Current Benefits
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Access to Elite 30% Plan
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Dedicated Account Manager
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Zero withdrawal fees
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Priority order processing
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Early access to new products
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-sub);">
+                  <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:11px;"></i> Premium hardware delivery
+                </div>
+              </div>
+            </div>
+
+            <!-- VIP Tiers -->
+            <div style="font-size:0.82rem; font-weight:600; color:var(--text-muted); margin-bottom:14px;">Available Membership Tiers</div>
+            <div class="vip-grid">
+              <div class="vip-card">
+                <div class="vip-card-tier">Standard</div>
+                <div class="vip-card-price">Free</div>
+                <div class="vip-perks">
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Basic plan access</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Standard support</div>
+                </div>
+              </div>
+              <div class="vip-card">
+                <div class="vip-card-tier">Pro VIP</div>
+                <div class="vip-card-price">$299</div>
+                <div class="vip-perks">
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Pro plan access</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Reduced fees</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Priority support</div>
+                </div>
+              </div>
+              <div class="vip-card current">
+                <div class="vip-card-tier"><i class="fa-solid fa-crown" style="font-size:9px;"></i> Elite VIP — Current</div>
+                <div class="vip-card-price">$999</div>
+                <div class="vip-perks">
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> All plans unlocked</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Zero fees</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Dedicated manager</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Priority delivery</div>
+                </div>
+              </div>
+              <div class="vip-card">
+                <div class="vip-card-tier"><i class="fa-solid fa-gem" style="font-size:9px;"></i> Platinum</div>
+                <div class="vip-card-price">$2,999</div>
+                <div class="vip-perks">
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Institutional plans</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Private fund access</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> Custom ROI deals</div>
+                  <div class="vip-perk"><i class="fa-solid fa-check"></i> White-glove service</div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-outline" style="width:100%;" data-modal="upgradeMembershipModal">
+              <i class="fa-solid fa-arrow-up"></i> Upgrade to Platinum
+            </button>
+
+          </div>
+        </div>
+
+      </div><!-- /.right content -->
+    </div><!-- /.profile-layout -->
+
+  </div>
+</div><!-- /.dashboard-wrap -->
+
+<!-- ══════════════════════ UPGRADE MODAL ══════════════════════ -->
+<div class="modal-overlay" id="upgradeMembershipModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-gem" style="color:var(--accent); margin-right:8px;"></i>Upgrade Membership</h3>
+      <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info" style="margin-bottom:18px;">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>To upgrade your membership, contact your account manager or submit a request. Our team will reach out within 24 hours.</span>
+      </div>
+      <form class="ajax-form">
+        <div class="form-group">
+          <label class="form-label">Requested Tier</label>
+          <select class="form-control" required>
+            <option value="platinum">Platinum — $2,999</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message (optional)</label>
+          <textarea class="form-control" rows="3" placeholder="Any specific requirements or questions…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-solid fa-paper-plane"></i> Submit Upgrade Request
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

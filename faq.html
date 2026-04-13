@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Tesla Initiate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  
+</head>
+<body class="page-faq">
+  <!-- ═══ SHARED NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="index.html#invest">Invest</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html" class="active">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-acts">
+      <a href="login.html" class="btn-outline-sm">Login</a>
+      <a href="register.html" class="btn-red-sm">Sign Up</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mob-nav" id="mobNav">
+    <a href="index.html">Home</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="index.html#invest">Invest</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="about.html">About</a>
+    <a href="faq.html" class="active">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <div class="mob-nav-btns">
+      <a href="login.html" class="btn-outline-sm">Login</a>
+      <a href="register.html" class="btn-red-sm">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Help Center
+    </div>
+    <h1>Frequently Asked <span>Questions</span></h1>
+    <p>Everything you need to know about our platform, deposits, trading signals, and account management.</p>
+    <div class="search-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" type="text" id="searchInput" placeholder="Search questions…" autocomplete="off" />
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <div class="faq-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <p class="sidebar-title">Categories</p>
+      <ul class="sidebar-links" id="sidebarLinks">
+        <li><a href="#regulatory" class="active">Regulatory & Legal</a></li>
+        <li><a href="#general">General & Forex</a></li>
+        <li><a href="#deposits">Deposits & Fees</a></li>
+        <li><a href="#account">Account Management</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </aside>
+
+    <!-- FAQ CONTENT -->
+    <div class="faq-content" id="faqContent">
+
+      <!-- DISCLAIMER -->
+      <div class="disclaimer">
+        <div class="disclaimer-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        </div>
+        <div>
+          <h3>Important Regulatory Notice</h3>
+          <p>This platform is <strong>NOT regulated by the Financial Conduct Authority (FCA)</strong>. We operate as an educational company providing insights into Forex markets and are registered as a business with Companies House–HMRC. Trade signals and ideas shared are <strong>not intended for live investment purposes</strong>. Please consult a qualified financial advisor before making any investment decisions.</p>
+        </div>
+      </div>
+
+      <!-- SECTION: Regulatory & Legal -->
+      <section class="faq-section" id="regulatory">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h2>Regulatory &amp; Legal</h2>
+          <span class="section-count">2 questions</span>
+        </div>
+        <div class="accordion" id="acc-regulatory">
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">Is this platform regulated by the Financial Conduct Authority (FCA)?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  <strong>No.</strong> This platform is not regulated by the Financial Conduct Authority. We operate as an <strong>educational company</strong> that provides insights and analysis into the Forex markets. Our services are designed to educate and inform, not to provide regulated financial advice or investment services.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">How is the company officially registered and regulated?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  We are <strong>regulated as a business by Companies House–HMRC</strong>, which governs our operations as a registered company in the UK. This registration covers our business activities but does not extend to the provision of regulated financial services or investment advice. We strongly recommend consulting a licensed financial advisor for investment decisions.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: General & Forex -->
+      <section class="faq-section" id="general">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h2>General &amp; Forex</h2>
+          <span class="section-count">2 questions</span>
+        </div>
+        <div class="accordion" id="acc-general">
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">What is Forex trading?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  <strong>Forex (Foreign Exchange)</strong> is a worldwide decentralized over-the-counter (OTC) financial market for the trading of currencies. It is the <strong>largest and most liquid financial market in the world</strong>, with a daily trading turnover exceeding <strong>$3.98 trillion</strong>. Unlike stock markets, Forex operates 24 hours a day, five days a week, across global financial centers.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">Are trade signals meant for live investing?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  <strong>No.</strong> Trade ideas and signals we share are <strong>strictly educational</strong> and are not intended for the purpose of live investment. We are educators, not financial advisors. All signal content is provided for informational and learning purposes only. Before making any trades or investments, we strongly recommend consulting a <strong>qualified financial advisor</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Deposits & Fees -->
+      <section class="faq-section" id="deposits">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h2>Deposits &amp; Fees</h2>
+          <span class="section-count">4 questions</span>
+        </div>
+        <div class="accordion" id="acc-deposits">
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">Are there any fees for depositing funds?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  <strong>Credit/Debit Card and Bank Wire Transfer deposits are completely free</strong> — we charge no fees for these methods. However, Bitcoin deposits carry a <strong>standard network fee of 0.0005 BTC</strong>, which is a blockchain processing fee, not a platform charge.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">What payment methods do you accept?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  We currently accept the following deposit methods:
+                  <br /><br />
+                  <strong>• Credit / Debit Card</strong> — instant processing, no fees<br />
+                  <strong>• Bank Wire Transfer</strong> — standard processing times apply, no fees<br />
+                  <strong>• Bitcoin (BTC)</strong> — credited after 6 blockchain confirmations; a standard network fee of 0.0005 BTC applies
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">How will I know when my funds have been received?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  Your funds will be <strong>automatically credited to your vault</strong> once received. You will also receive an <strong>email notification</strong> confirming that your deposit has been processed and is now available in your account. No manual action is required on your part.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">How long does a Bitcoin deposit take to confirm?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  Bitcoin deposits are credited to your vault after <strong>6 blockchain confirmations</strong>. This process typically takes <strong>up to 6 hours</strong> depending on the current state of the Bitcoin network. Once confirmed, your balance will be updated automatically and you'll receive a confirmation email.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Account Management -->
+      <section class="faq-section" id="account">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2>Account Management</h2>
+          <span class="section-count">1 question</span>
+        </div>
+        <div class="accordion" id="acc-account">
+
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">
+              <span class="accordion-q">How do I update my email address or password?</span>
+              <span class="accordion-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-answer">
+                  You can update your email address and password directly from within your account. Simply <strong>log in</strong> and navigate to <strong>Account Information</strong> in your profile settings. From there you can update your credentials securely. If you run into any issues, our support team is available to help via <a href="mailto:info@appmanagesphere.com">info@appmanagesphere.com</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section id="contact" class="contact-cta">
+        <h3>Still have questions?</h3>
+        <p>Our support team is ready to help. Reach out and we'll get back to you as soon as possible.</p>
+        <a href="mailto:info@appmanagesphere.com">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          Contact Support
+        </a>
+      </section>
+
+      <!-- NO RESULTS -->
+      <div class="no-results" id="noResults">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+        <p>No questions match your search. Try different keywords.</p>
+      </div>
+
+    </div><!-- /faq-content -->
+  </div><!-- /faq-layout -->
+
+  
+  <!-- ═══ SHARED FOOTER ═══ -->
+  <footer>
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/images/logo.png" alt="Tesla Initiate" class="nav-logo-img"/>
+          <span class="nav-logo-text">Tesla Initiate</span>
+        </a>
+        <p>Your all-in-one investment platform powered by Tesla technology — stocks, crypto, EVs, solar, and robotics. Trusted by investors in 89+ countries.</p>
+        <div class="ft-socials">
+          <a href="#" class="s-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="s-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html#invest">Investments</a></li>
+          <li><a href="index.html#invest">Stock Trading</a></li>
+          <li><a href="#">Crypto Wallet</a></li>
+          <li><a href="inventory.html">EV Marketplace</a></li>
+          <li><a href="index.html#invest">Solar &amp; Energy</a></li>
+          <li><a href="index.html#invest">Optimus Robotics</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="#">Risk Disclosure</a></li>
+          <li><a href="#">AML Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span class="ft-copy">&copy; 2026 Tesla Initiate. All rights reserved.</span>
+      <span class="ft-risk"><strong>Risk Warning:</strong> Trading and investing involve
+        significant risk. Past performance is not indicative of future results.
+        Please read our full risk disclosure before committing any funds.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+  <script>
+    // ── Accordion ──
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.accordion-item');
+        const isOpen = item.classList.contains('open');
+
+        // Close all in same accordion group
+        const group = item.closest('.accordion');
+        group.querySelectorAll('.accordion-item.open').forEach(el => {
+          el.classList.remove('open');
+          el.querySelector('.accordion-btn').setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked (if it was closed)
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── Search ──
+    const searchInput = document.getElementById('searchInput');
+    const noResults   = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+
+      if (!q) {
+        // Reset everything
+        document.querySelectorAll('.accordion-item').forEach(el => {
+          el.classList.remove('hidden');
+          el.querySelector('.accordion-q').innerHTML =
+            el.querySelector('.accordion-q').textContent;
+        });
+        document.querySelectorAll('.faq-section').forEach(el => el.classList.remove('hidden'));
+        document.querySelector('.disclaimer').style.display = '';
+        noResults.style.display = 'none';
+        return;
+      }
+
+      let anyVisible = false;
+      document.querySelector('.disclaimer').style.display = 'none';
+
+      document.querySelectorAll('.faq-section').forEach(section => {
+        let sectionHasMatch = false;
+
+        section.querySelectorAll('.accordion-item').forEach(item => {
+          const qEl   = item.querySelector('.accordion-q');
+          const aEl   = item.querySelector('.accordion-answer');
+          const qText = qEl.textContent.toLowerCase();
+          const aText = aEl.textContent.toLowerCase();
+
+          if (qText.includes(q) || aText.includes(q)) {
+            item.classList.remove('hidden');
+            sectionHasMatch = true;
+            anyVisible = true;
+
+            // Highlight match in question text
+            qEl.innerHTML = qEl.textContent.replace(
+              new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),
+              '<mark>$1</mark>'
+            );
+
+            // Auto-open matching items
+            item.classList.add('open');
+            item.querySelector('.accordion-btn').setAttribute('aria-expanded', 'true');
+          } else {
+            item.classList.add('hidden');
+            item.classList.remove('open');
+          }
+        });
+
+        section.classList.toggle('hidden', !sectionHasMatch);
+      });
+
+      noResults.style.display = anyVisible ? 'none' : 'block';
+    });
+
+    // ── Sidebar active state on scroll ──
+    const sections = document.querySelectorAll('.faq-section, #contact');
+    const sidebarLinks = document.querySelectorAll('.sidebar-links a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          sidebarLinks.forEach(link => link.classList.remove('active'));
+          const active = document.querySelector(`.sidebar-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

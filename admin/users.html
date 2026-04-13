@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Users — Tesla Initiate Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <a href="index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="Tesla Initiate"/>
+      <span class="nav-logo-text">Tesla Initiate</span>
+    </a>
+    <span class="admin-label">ADMIN</span>
+  </div>
+  <div class="navbar-crumb"><span>Users Management</span></div>
+  <div class="navbar-right">
+    <div class="nav-icon-btn"><i class="fa-regular fa-bell"></i><span class="nav-badge">5</span></div>
+    <div class="dropdown" id="adminDropdown">
+      <div class="nav-user" data-dropdown="adminDropdown">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="nav-user-avatar"/>
+        <span class="nav-user-name">Super Admin</span>
+        <i class="fa-solid fa-chevron-down nav-user-arrow"></i>
+      </div>
+      <div class="dropdown-menu">
+        <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="login.html" class="dropdown-item danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-user">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=e31937&color=fff&bold=true" alt="Admin" class="sidebar-user-avatar"/>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Super Admin</div>
+      <div class="sidebar-user-role">admin@teslainitiate.com</div>
+      <div class="sidebar-user-badges"><span class="sidebar-badge sb-admin"><i class="fa-solid fa-shield-halved"></i> ADMIN</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="index.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i><span class="sidebar-link-text">Dashboard</span></a>
+    <a href="users.html" class="sidebar-link active"><i class="fa-solid fa-users"></i><span class="sidebar-link-text">Users</span></a>
+    <div class="sidebar-section-label">Finance</div>
+    <a href="deposits.html" class="sidebar-link"><i class="fa-solid fa-arrow-down-to-bracket"></i><span class="sidebar-link-text">Deposits</span></a>
+    <a href="withdrawals.html" class="sidebar-link"><i class="fa-solid fa-arrow-up-from-bracket"></i><span class="sidebar-link-text">Withdrawals</span></a>
+    <div class="sidebar-section-label">Store</div>
+    <a href="inventory.html" class="sidebar-link"><i class="fa-solid fa-boxes-stacked"></i><span class="sidebar-link-text">Inventory</span></a>
+    <div class="sidebar-section-label">Trading</div>
+    <a href="plans.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span class="sidebar-link-text">Investment Plans</span></a>
+    <a href="ai-bots.html" class="sidebar-link"><i class="fa-solid fa-robot"></i><span class="sidebar-link-text">AI Trading Bots</span></a>
+    <div class="sidebar-section-label">Compliance</div>
+    <a href="membership.html" class="sidebar-link"><i class="fa-solid fa-crown"></i><span class="sidebar-link-text">Membership</span></a>
+    <a href="kyc.html" class="sidebar-link"><i class="fa-solid fa-shield-check"></i><span class="sidebar-link-text">KYC Review</span></a>
+    <div class="sidebar-section-label">Communication</div>
+    <a href="messages.html" class="sidebar-link"><i class="fa-solid fa-envelope"></i><span class="sidebar-link-text">Messages</span></a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span class="sidebar-link-text">Admin Settings</span></a>
+    <a href="login.html" class="sidebar-link" style="margin-top:8px;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-link-text">Logout</span></a>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN CONTENT -->
+<div class="dashboard-wrap" id="dashWrap">
+  <div class="page-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Users Management</h1>
+        <p class="page-subtitle">View, manage and moderate all registered users.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-icon si-blue"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info"><div class="stat-label">Total Users</div><div class="stat-val">1,284</div><div class="stat-sub">+24 this week</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-green"><i class="fa-solid fa-user-check"></i></div>
+        <div class="stat-info"><div class="stat-label">Active Users</div><div class="stat-val">1,198</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-red"><i class="fa-solid fa-user-slash"></i></div>
+        <div class="stat-info"><div class="stat-label">Blocked Users</div><div class="stat-val">34</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-purple"><i class="fa-solid fa-shield-check"></i></div>
+        <div class="stat-info"><div class="stat-label">KYC Verified</div><div class="stat-val">942</div></div>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><i class="fa-solid fa-table-list"></i> All Users</span>
+      </div>
+      <div class="panel-body p-0 pt-3 px-3">
+        <div class="table-responsive">
+          <table id="dtUsers" class="table table-hover w-100">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>KYC</th>
+                <th>VIP Tier</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=John+Doe&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">John Doe</div><div class="tbl-user-email">johndoe@example.com</div></div></div></td>
+                <td style="font-weight:600;">$45,230.50</td>
+                <td><span class="badge-success"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td><span class="badge-success">Verified</span></td>
+                <td><span class="badge-accent"><i class="fa-solid fa-crown"></i> Elite</span></td>
+                <td>Jan 10, 2026</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="John Doe" data-email="johndoe@example.com" data-balance="$45,230.50" data-status="Active" data-kyc="Verified" data-vip="Elite" data-joined="Jan 10, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Block User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="John Doe"><i class="fa-solid fa-ban"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="John Doe"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="John Doe"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Maria Garcia</div><div class="tbl-user-email">maria@example.com</div></div></div></td>
+                <td style="font-weight:600;">$12,800.00</td>
+                <td><span class="badge-success"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td><span class="badge-success">Verified</span></td>
+                <td><span class="badge-muted">Growth</span></td>
+                <td>Feb 3, 2026</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="Maria Garcia" data-email="maria@example.com" data-balance="$12,800.00" data-status="Active" data-kyc="Verified" data-vip="Growth" data-joined="Feb 3, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Block User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="Maria Garcia"><i class="fa-solid fa-ban"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="Maria Garcia"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="Maria Garcia"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Wei+Zhang&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Wei Zhang</div><div class="tbl-user-email">wei@example.com</div></div></div></td>
+                <td style="font-weight:600;">$88,400.00</td>
+                <td><span class="badge-success"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td><span class="badge-success">Verified</span></td>
+                <td><span class="badge-accent"><i class="fa-solid fa-crown"></i> Elite</span></td>
+                <td>Dec 15, 2025</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="Wei Zhang" data-email="wei@example.com" data-balance="$88,400.00" data-status="Active" data-kyc="Verified" data-vip="Elite" data-joined="Dec 15, 2025"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Block User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="Wei Zhang"><i class="fa-solid fa-ban"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="Wei Zhang"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="Wei Zhang"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Emma Wilson</div><div class="tbl-user-email">emma@example.com</div></div></div></td>
+                <td style="font-weight:600;">$5,200.00</td>
+                <td><span class="badge-warning"><i class="fa-solid fa-clock" style="font-size:8px;"></i> Pending KYC</span></td>
+                <td><span class="badge-warning">Pending</span></td>
+                <td><span class="badge-muted">Starter</span></td>
+                <td>Mar 20, 2026</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="Emma Wilson" data-email="emma@example.com" data-balance="$5,200.00" data-status="Pending KYC" data-kyc="Pending" data-vip="Starter" data-joined="Mar 20, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Block User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="Emma Wilson"><i class="fa-solid fa-ban"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="Emma Wilson"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="Emma Wilson"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Carlos+Rivera&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Carlos Rivera</div><div class="tbl-user-email">carlos@example.com</div></div></div></td>
+                <td style="font-weight:600;">$0.00</td>
+                <td><span class="badge-danger"><i class="fa-solid fa-ban" style="font-size:8px;"></i> Blocked</span></td>
+                <td><span class="badge-success">Verified</span></td>
+                <td><span class="badge-muted">Starter</span></td>
+                <td>Jan 28, 2026</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="Carlos Rivera" data-email="carlos@example.com" data-balance="$0.00" data-status="Blocked" data-kyc="Verified" data-vip="Starter" data-joined="Jan 28, 2026"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Unblock User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="Carlos Rivera"><i class="fa-solid fa-lock-open"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="Carlos Rivera"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="Carlos Rivera"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><div class="tbl-user"><img src="https://ui-avatars.com/api/?name=Priya+Patel&background=1c1c1c&color=e31937&bold=true&size=32" class="tbl-user-av"/><div><div class="tbl-user-name">Priya Patel</div><div class="tbl-user-email">priya@example.com</div></div></div></td>
+                <td style="font-weight:600;">$29,700.00</td>
+                <td><span class="badge-success"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td><span class="badge-success">Verified</span></td>
+                <td><span class="badge-muted">Pro</span></td>
+                <td>Nov 5, 2025</td>
+                <td>
+                  <div class="act-btns">
+                    <button class="act-btn view" title="View User" data-bs-toggle="modal" data-bs-target="#viewUserModal" data-name="Priya Patel" data-email="priya@example.com" data-balance="$29,700.00" data-status="Active" data-kyc="Verified" data-vip="Pro" data-joined="Nov 5, 2025"><i class="fa-solid fa-eye"></i></button>
+                    <button class="act-btn block" title="Block User" data-bs-toggle="modal" data-bs-target="#blockUserModal" data-name="Priya Patel"><i class="fa-solid fa-ban"></i></button>
+                    <button class="act-btn top" title="Top Up Account" data-bs-toggle="modal" data-bs-target="#topAccountModal" data-name="Priya Patel"><i class="fa-solid fa-star"></i></button>
+                    <button class="act-btn del" title="Delete User" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-name="Priya Patel"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW USER MODAL -->
+<div class="modal fade" id="viewUserModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-user me-2" style="color:var(--accent);"></i>User Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">Full Name</label><p class="form-control" id="vu-name" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Email</label><p class="form-control" id="vu-email" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Balance</label><p class="form-control" id="vu-balance" style="cursor:default;font-weight:700;color:var(--success);"></p></div>
+          <div class="col-sm-6"><label class="form-label">Account Status</label><p class="form-control" id="vu-status" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">KYC Status</label><p class="form-control" id="vu-kyc" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">VIP Tier</label><p class="form-control" id="vu-vip" style="cursor:default;"></p></div>
+          <div class="col-sm-6"><label class="form-label">Date Joined</label><p class="form-control" id="vu-joined" style="cursor:default;"></p></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOCK USER MODAL -->
+<div class="modal fade" id="blockUserModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-ban me-2" style="color:var(--warning);"></i>Block / Unblock User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-sub);font-size:0.85rem;">You are about to toggle the account status of <strong id="bu-name"></strong>. Blocked users cannot log in or perform any transactions.</p>
+        <div class="mb-3 mt-3">
+          <label class="form-label">Reason (optional)</label>
+          <textarea class="form-control" rows="3" placeholder="Enter reason for blocking…"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-warning" onclick="showToast('User account status updated.','info'); bootstrap.Modal.getInstance(document.getElementById('blockUserModal')).hide();">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP ACCOUNT MODAL -->
+<div class="modal fade" id="topAccountModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-star me-2" style="color:#a78bfa;"></i>Top Up Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-sub);font-size:0.85rem;">Manually credit balance for: <strong id="ta-name"></strong></p>
+        <div class="row g-3 mt-1">
+          <div class="col-sm-6">
+            <label class="form-label">Amount (USD)</label>
+            <input type="number" class="form-control" placeholder="e.g. 5000" min="1"/>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Type</label>
+            <select class="form-select">
+              <option value="bonus">Bonus Credit</option>
+              <option value="deposit">Manual Deposit</option>
+              <option value="refund">Refund</option>
+              <option value="profit">Profit Adjustment</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Internal Note</label>
+            <textarea class="form-control" rows="2" placeholder="Admin note (internal only)…"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="showToast('Account topped up successfully.','success'); bootstrap.Modal.getInstance(document.getElementById('topAccountModal')).hide();">Apply Credit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE USER MODAL -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-trash me-2" style="color:var(--danger);"></i>Delete User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-adm alert-adm-danger mb-3">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>This action is <strong>irreversible</strong>. All data associated with this user will be permanently deleted.</span>
+        </div>
+        <p style="color:var(--text-sub);font-size:0.85rem;">Are you sure you want to delete <strong id="du-name"></strong>?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="showToast('User deleted.','error'); bootstrap.Modal.getInstance(document.getElementById('deleteUserModal')).hide();">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
